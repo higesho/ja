@@ -96,7 +96,9 @@
     { name: 'ドラケンサング', base: G + 'drakensang-jp/', repo: 'drakensang-jp' },
     { name: 'ドワーフ・フォートレス', base: G + 'df-ja/', repo: 'df-ja' },
     { name: 'リターン・トゥ・カオス', base: G + 'returntochaos-ja/', repo: 'returntochaos-ja' },
-    { name: 'ダンジョンズ・オブ・ドレッドモア', base: G + 'dredmor-ja/', repo: 'dredmor-ja' }
+    { name: 'ダンジョンズ・オブ・ドレッドモア', base: G + 'dredmor-ja/', repo: 'dredmor-ja' },
+    { name: 'FroxComposband HD 単体版', base: G + 'frox-hd2d-solo/', repo: 'frox-hd2d-solo' },
+    { name: '変愚蛮怒HD 単体版', base: G + 'hengband-hd2d-solo/', repo: 'hengband-hd2d-solo' }
   ];
 
   function abs(base, u) { return /^https?:/.test(u) ? u : base + u; }
