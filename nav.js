@@ -77,14 +77,14 @@
     { name: 'ウルフェンシュタイン', label: 'ウルフェンシュタイン シリーズ', base: G + 'wolfenstein-ja/', repo: 'wolfenstein-ja', titles: [
       ['rtcw/', 'リターン・トゥ・キャッスル・ウルフェンシュタイン'], ['realrtcw/', 'RealRTCW']] },
     { name: 'マスター・オブ・オリオン', label: 'マスター・オブ・オリオン シリーズ', base: G + 'moo-ja/', repo: 'moo-ja', titles: [
-      ['moo1/', 'マスター・オブ・オリオン'], ['moo2/', 'マスター・オブ・オリオン2']] }
+      ['moo1/', 'マスター・オブ・オリオン'], ['moo2/', 'マスター・オブ・オリオン2']] },
+    { name: 'ディヴィニティ', label: 'ディヴィニティ シリーズ', base: G + 'divinity-ja/', repo: 'divinity-ja', titles: [
+      [G + 'divinedivinity-ja/', 'ディヴァイン・ディヴィニティ', 'divinedivinity-ja'], [G + 'beyonddivinity-ja/', 'ビヨンド・ディヴィニティ', 'beyonddivinity-ja']] }
   ];
 
   /* 単体の作品: pages はそのサイトの中のページ（あれば） */
   var SINGLES = [
     { name: 'アルカナム', base: G + 'arcanum-ja/', repo: 'arcanum-ja' },
-    { name: 'ディヴァイン・ディヴィニティ', base: G + 'divinedivinity-ja/', repo: 'divinedivinity-ja' },
-    { name: 'ビヨンド・ディヴィニティ', base: G + 'beyonddivinity-ja/', repo: 'beyonddivinity-ja' },
     { name: 'バーズテイル三部作', base: G + 'bardstale-ja/', repo: 'bardstale-ja' },
     { name: 'ダンジョンロード', base: G + 'dungeonlords-ja/', repo: 'dungeonlords-ja' },
     { name: 'ウィザーズ＆ウォーリアーズ', base: G + 'wizards-warriors-ja/', repo: 'wizards-warriors-ja' },
