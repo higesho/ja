@@ -97,6 +97,8 @@
     { name: 'ドワーフ・フォートレス', base: G + 'df-ja/', repo: 'df-ja' },
     { name: 'リターン・トゥ・カオス', base: G + 'returntochaos-ja/', repo: 'returntochaos-ja' },
     { name: 'ダンジョンズ・オブ・ドレッドモア', base: G + 'dredmor-ja/', repo: 'dredmor-ja' },
+    { name: 'ダンジョン・クロウル・ストーンスープ', base: G + 'crawl-ja/', repo: 'crawl-ja',
+      pages: [['', '日本語版'], [G + 'dcss/', 'スポイラー'], [G + 'dcss/wiki/', 'Wiki 翻訳']] },
     { name: 'FroxComposband HD 単体版', base: G + 'frox-hd2d-solo/', repo: 'frox-hd2d-solo' },
     { name: '変愚蛮怒HD 単体版', base: G + 'hengband-hd2d-solo/', repo: 'hengband-hd2d-solo' }
   ];
