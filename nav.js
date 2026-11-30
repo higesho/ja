@@ -79,7 +79,9 @@
     { name: 'マスター・オブ・オリオン', label: 'マスター・オブ・オリオン シリーズ', base: G + 'moo-ja/', repo: 'moo-ja', titles: [
       ['moo1/', 'マスター・オブ・オリオン'], ['moo2/', 'マスター・オブ・オリオン2']] },
     { name: 'ディヴィニティ', label: 'ディヴィニティ シリーズ', base: G + 'divinity-ja/', repo: 'divinity-ja', titles: [
-      [G + 'divinedivinity-ja/', 'ディヴァイン・ディヴィニティ', 'divinedivinity-ja'], [G + 'beyonddivinity-ja/', 'ビヨンド・ディヴィニティ', 'beyonddivinity-ja']] }
+      [G + 'divinedivinity-ja/', 'ディヴァイン・ディヴィニティ', 'divinedivinity-ja'], [G + 'beyonddivinity-ja/', 'ビヨンド・ディヴィニティ', 'beyonddivinity-ja']] },
+    { name: 'スター・ウォーズ KOTOR', label: 'スター・ウォーズ ナイツ・オブ・ジ・オールド・リパブリック シリーズ', base: G + 'kotor-ja/', repo: 'kotor-ja', titles: [
+      ['kotor1/', 'ナイツ・オブ・ジ・オールド・リパブリック'], ['kotor2/', 'ナイツ・オブ・ジ・オールド・リパブリック II']] }
   ];
 
   /* 単体の作品: pages はそのサイトの中のページ（あれば） */
@@ -87,7 +89,6 @@
     { name: 'アルカナム', base: G + 'arcanum-ja/', repo: 'arcanum-ja' },
     { name: 'バーズテイル三部作', base: G + 'bardstale-ja/', repo: 'bardstale-ja' },
     { name: 'ダンジョンロード', base: G + 'dungeonlords-ja/', repo: 'dungeonlords-ja' },
-    { name: 'スター・ウォーズ ナイツ・オブ・ジ・オールド・リパブリック', base: G + 'kotor-ja/', repo: 'kotor-ja' },
     { name: 'ウィザーズ＆ウォーリアーズ', base: G + 'wizards-warriors-ja/', repo: 'wizards-warriors-ja' },
     { name: 'アルビオン', base: G + 'albion-ja/', repo: 'albion-ja' },
     { name: 'グリモア', base: G + 'grimoire-ja/', repo: 'grimoire-ja',
