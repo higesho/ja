@@ -87,6 +87,7 @@
     { name: 'アルカナム', base: G + 'arcanum-ja/', repo: 'arcanum-ja' },
     { name: 'バーズテイル三部作', base: G + 'bardstale-ja/', repo: 'bardstale-ja' },
     { name: 'ダンジョンロード', base: G + 'dungeonlords-ja/', repo: 'dungeonlords-ja' },
+    { name: 'スター・ウォーズ ナイツ・オブ・ジ・オールド・リパブリック', base: G + 'kotor-ja/', repo: 'kotor-ja' },
     { name: 'ウィザーズ＆ウォーリアーズ', base: G + 'wizards-warriors-ja/', repo: 'wizards-warriors-ja' },
     { name: 'アルビオン', base: G + 'albion-ja/', repo: 'albion-ja' },
     { name: 'グリモア', base: G + 'grimoire-ja/', repo: 'grimoire-ja',
