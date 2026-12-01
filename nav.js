@@ -13,8 +13,8 @@
  *   - 日本語化プロジェクトのトップ: すべてのシリーズと単体の作品を並べる
  * どのページかは、ページのアドレスから自動で決める。
  *
- * 3 ペイン: 上の帯の下を、左（いまは空）・中央（各ページの中身）・右（ほかの人の日本語化のリンク集）に分ける。
- * 右のリンク集は下の OTHERS に 1 行足すだけでよい。スマホ幅では中央の下に右ペインを並べる。
+ * 3 ペイン: PC 幅では、上の帯を左ペインにし、中央に各ページの中身、右に「見かけた日本語化タイトル」（ほかの人の日本語化のリンク集）を出す。
+ * 右のリンク集は下の OTHERS に 1 行足すだけでよい。スマホ幅では上の帯は上のまま、中身の下に右ペインを並べる。
  */
 (function () {
   var G = 'https://higesho.github.io/';
@@ -188,11 +188,11 @@
     '.jpn .jpn-nav a.jpn-other{color:#ffd75a;opacity:.85}' +
     '.jpn .jpn-nav a.jpn-other:hover{opacity:1;color:#fff}' +
     '.jpn .jpn-label{color:#6a6a88;font-size:12px;border:1px solid #2a2a5a;border-radius:3px;padding:0 6px}' +
-    /* 3 ペイン: 左（いまは空）・中央（各ページの中身）・右（ほかの人の日本語化） */
+    /* 3 ペイン: 左（上の帯をそのまま縦にしたもの）・中央（各ページの中身）・右（見かけた日本語化タイトル）
+     * スマホ幅では上の帯は上のまま、右ペインは中身の下に並べる */
     'body.jpn3{display:grid;grid-template-columns:minmax(0,1fr);margin:0}' +
     'body.jpn3>*{min-width:0}' +
     'body.jpn3>.jpn-side{order:1}' +
-    'body.jpn3>.jpn-side.jpn-blank{display:none}' +
     '.jpn-side{display:block;margin:0;background:#0b0b12;color:#e8e8f0;border-top:2px solid #2a2a5a;' +
     'font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;font-size:14px;line-height:1.6;text-align:left}' +
     '.jpn-side *{box-sizing:border-box}' +
@@ -206,13 +206,22 @@
     '.jpn-side .jpn-note{display:block;color:#a0a0b8;font-size:12px}' +
     '.jpn-side .jpn-none{margin:0;color:#6a6a88;font-size:13px}' +
     '@media (min-width:960px){' +
-    'body.jpn3{grid-template-columns:200px minmax(0,1fr) 260px}' +
+    'body.jpn3{grid-template-columns:240px minmax(0,1fr) 260px}' +
     'body.jpn3>*{grid-column:2}' +
-    'body.jpn3>.jpn{grid-column:1/-1;grid-row:1}' +
-    'body.jpn3>.jpn-side,body.jpn3>.jpn-side.jpn-blank{display:block;grid-row:2/span 300;border-top:0}' +
-    'body.jpn3>.jpn-left{grid-column:1;border-right:1px solid #2a2a5a}' +
-    'body.jpn3>.jpn-right{grid-column:3;border-left:1px solid #2a2a5a}' +
-    '.jpn-side .jpn-pane{position:sticky;top:0;max-height:100vh;overflow:auto}' +
+    'body.jpn3>.jpn{grid-column:1;grid-row:1/span 300;border-bottom:0;border-right:2px solid #3a3aff}' +
+    'body.jpn3>.jpn-right{grid-column:3;grid-row:1/span 300;border-top:0;border-left:1px solid #2a2a5a}' +
+    'body.jpn3 .jpn .jpn-band,.jpn-side .jpn-pane{position:sticky;top:0;max-height:100vh;overflow:auto;scrollbar-width:thin;scrollbar-color:#2a2a5a transparent}' +
+    'body.jpn3 .jpn .jpn-band{display:block;max-width:none;margin:0;padding:16px}' +
+    'body.jpn3 .jpn .jpn-home{display:block}' +
+    'body.jpn3 .jpn .jpn-sep{display:none}' +
+    'body.jpn3 .jpn .jpn-brand{display:block;margin:2px 0 12px;line-height:1.4}' +
+    'body.jpn3 .jpn .jpn-nav{flex-direction:column;align-items:flex-start;gap:4px;font-size:14px;line-height:1.45}' +
+    'body.jpn3 .jpn .jpn-nav+.jpn-nav{margin-top:14px;padding-top:12px;border-top:1px solid #2a2a5a}' +
+    'body.jpn3 .jpn .jpn-label{margin:6px 0 2px}' +
+    'body.jpn3 .jpn .jpn-label:first-child{margin-top:0}' +
+    /* MediaWiki（Vector）を写したページ（グリモア Wiki など）: 上のタブと左メニューを中央の中に収める */
+    'body.jpn3 #mw-head{left:240px;right:260px;width:auto}' +
+    'body.jpn3 #mw-panel{left:240px}' +
     '}';
   if (!document.getElementById('jpn-style')) {
     var st = document.createElement('style');
@@ -229,14 +238,9 @@
   el.className = 'jpn';
   el.innerHTML = '<div class="jpn-band">' + h + '</div>';
 
-  /* 3 ペイン。上の帯は上に残したまま、その下を左・中央・右に分ける。
-   * 中央は各ページの中身そのまま（ページは書き換えない）。左はいまは空。 */
+  /* 3 ペイン。PC 幅では上の帯がそのまま左ペインになり、右に「見かけた日本語化タイトル」を出す。
+   * 中央は各ページの中身そのまま（ページは書き換えない）。 */
   if (el.parentNode === document.body && !document.getElementById('jpn-right')) {
-    var left = document.createElement('aside');
-    left.id = 'jpn-left';
-    left.className = 'jpn-side jpn-left jpn-blank';
-    left.innerHTML = '<div class="jpn-pane"></div>';
-
     var r = '<div class="jpn-pane"><div class="jpn-ptitle">見かけた日本語化タイトル</div>';
     if (OTHERS.length) {
       r += '<ul>';
@@ -255,7 +259,6 @@
     right.innerHTML = r;
 
     document.body.insertBefore(right, el.nextSibling);
-    document.body.insertBefore(left, el.nextSibling);
     document.body.classList.add('jpn3');
   }
 })();
