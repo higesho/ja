@@ -108,7 +108,7 @@
     { name: '変愚蛮怒HD 単体版', base: G + 'hengband-hd2d-solo/', repo: 'hengband-hd2d-solo' }
   ];
 
-  /* 右ペイン「ほかの人の日本語化」のリンク集（どのページでも同じものを出す）
+  /* 右ペイン「見かけた日本語化タイトル」（ほかの人の日本語化）のリンク集（どのページでも同じものを出す）
    * 1 行 1 件: { name: '表示名', url: 'https://...', note: '短い説明（なくてよい）' } */
   var OTHERS = [
   ];
@@ -237,7 +237,7 @@
     left.className = 'jpn-side jpn-left jpn-blank';
     left.innerHTML = '<div class="jpn-pane"></div>';
 
-    var r = '<div class="jpn-pane"><div class="jpn-ptitle">ほかの人の日本語化</div>';
+    var r = '<div class="jpn-pane"><div class="jpn-ptitle">見かけた日本語化タイトル</div>';
     if (OTHERS.length) {
       r += '<ul>';
       OTHERS.forEach(function (o) {
@@ -251,7 +251,7 @@
     var right = document.createElement('aside');
     right.id = 'jpn-right';
     right.className = 'jpn-side jpn-right';
-    right.setAttribute('aria-label', 'ほかの人の日本語化');
+    right.setAttribute('aria-label', '見かけた日本語化タイトル');
     right.innerHTML = r;
 
     document.body.insertBefore(right, el.nextSibling);
