@@ -109,8 +109,22 @@
   ];
 
   /* 右ペイン「見かけた日本語化タイトル」（ほかの人の日本語化）のリンク集（どのページでも同じものを出す）
-   * 1 行 1 件: { name: '表示名', url: 'https://...', note: '短い説明（なくてよい）' } */
+   * 1 行 1 件: { name: '表示名', url: 'https://...', note: '短い説明（なくてよい）', more: [['リンク名', 'https://...']]（なくてよい） } */
   var OTHERS = [
+    { name: "War in the Pacific Admiral's Edition 日本語化", url: 'https://github.com/Yasabihhagure/war-in-the-pacific-ae-ja',
+      more: [['日本語化キット', 'https://github.com/Yasabihhagure/war-in-the-pacific-ae-ja'], ['ゲーム本編', 'https://matrixgames.com/game/war-in-the-pacific-admirals-edition']] },
+    { name: 'Gothic 3 日本語化パッチ', url: 'https://patch-site.spray-game.workers.dev/release?id=49' },
+    { name: "The Witcher: Enhanced Edition Director's Cut 日本語化パッチ", url: 'https://patch-site.spray-game.workers.dev/release?id=51' },
+    { name: 'Battle Brothers 日本語化パッチ', url: 'https://patch-site.spray-game.workers.dev/release?id=45' },
+    { name: 'Dominions 6 - Rise of the Pantokrator 日本語化パッチ', url: 'https://patch-site.spray-game.workers.dev/release?id=39' },
+    { name: 'Pillars of Eternity 日本語化パッチ', url: 'https://patch-site.spray-game.workers.dev/release?id=32' },
+    { name: 'Divinity: Original Sin Enhanced Edition 日本語化', url: 'https://patch-site.spray-game.workers.dev/release?id=12' },
+    { name: 'Divinity: Original Sin 2 - Definitive Edition 日本語化', url: 'https://patch-site.spray-game.workers.dev/release?id=33' },
+    { name: 'Legend of Grimrock 日本語化パッチ', url: 'https://fugashi.net/mods/legend-of-grimrock' },
+    { name: 'Legend of Grimrock 2 日本語化パッチ', url: 'https://fugashi.net/mods/legend-of-grimrock-2' },
+    { name: 'Risen 日本語化MOD', url: 'https://fugashi.net/mods/risen' },
+    { name: 'Underrail 日本語化MOD（試作版）', url: 'https://fugashi.net/mods/underrail' },
+    { name: 'Morrowind 日本語版', url: 'https://nettoge.com/openmw-morrowind-japanese/' }
   ];
 
   function abs(base, u) { return /^https?:/.test(u) ? u : base + u; }
@@ -204,6 +218,9 @@
     '.jpn-side a{color:#ffd75a;text-decoration:none;background:none;border:0}' +
     '.jpn-side a:hover{color:#fff}' +
     '.jpn-side .jpn-note{display:block;color:#a0a0b8;font-size:12px}' +
+    '.jpn-side .jpn-more{display:flex;flex-wrap:wrap;gap:0 12px;font-size:12px}' +
+    '.jpn-side .jpn-more a{color:#a0a0b8}' +
+    '.jpn-side .jpn-more a:hover{color:#fff}' +
     '.jpn-side .jpn-none{margin:0;color:#6a6a88;font-size:13px}' +
     '@media (min-width:960px){' +
     'body.jpn3{grid-template-columns:240px minmax(0,1fr) 260px}' +
@@ -245,7 +262,14 @@
     if (OTHERS.length) {
       r += '<ul>';
       OTHERS.forEach(function (o) {
-        r += '<li>' + a(o.url, o.name) + (o.note ? '<span class="jpn-note">' + esc(o.note) + '</span>' : '') + '</li>';
+        r += '<li>' + a(o.url, o.name);
+        if (o.note) r += '<span class="jpn-note">' + esc(o.note) + '</span>';
+        if (o.more) {
+          r += '<span class="jpn-more">';
+          o.more.forEach(function (m) { r += a(m[1], m[0]); });
+          r += '</span>';
+        }
+        r += '</li>';
       });
       r += '</ul>';
     } else {
