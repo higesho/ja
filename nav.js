@@ -12,6 +12,9 @@
  *   - 単体の作品のページ: その作品のページと、ほかのシリーズ・単体の作品を並べる
  *   - 日本語化プロジェクトのトップ: すべてのシリーズと単体の作品を並べる
  * どのページかは、ページのアドレスから自動で決める。
+ *
+ * 3 ペイン: 上の帯の下を、左（いまは空）・中央（各ページの中身）・右（ほかの人の日本語化のリンク集）に分ける。
+ * 右のリンク集は下の OTHERS に 1 行足すだけでよい。スマホ幅では中央の下に右ペインを並べる。
  */
 (function () {
   var G = 'https://higesho.github.io/';
@@ -105,6 +108,11 @@
     { name: '変愚蛮怒HD 単体版', base: G + 'hengband-hd2d-solo/', repo: 'hengband-hd2d-solo' }
   ];
 
+  /* 右ペイン「ほかの人の日本語化」のリンク集（どのページでも同じものを出す）
+   * 1 行 1 件: { name: '表示名', url: 'https://...', note: '短い説明（なくてよい）' } */
+  var OTHERS = [
+  ];
+
   function abs(base, u) { return /^https?:/.test(u) ? u : base + u; }
   function path(u) {
     var p = u.replace(/^https?:\/\/[^\/]+/, '').replace(/[?#].*$/, '').replace(/index\.html?$/, '');
@@ -179,7 +187,33 @@
     '.jpn .jpn-others{flex-basis:100%;gap:4px 14px;font-size:14px}' +
     '.jpn .jpn-nav a.jpn-other{color:#ffd75a;opacity:.85}' +
     '.jpn .jpn-nav a.jpn-other:hover{opacity:1;color:#fff}' +
-    '.jpn .jpn-label{color:#6a6a88;font-size:12px;border:1px solid #2a2a5a;border-radius:3px;padding:0 6px}';
+    '.jpn .jpn-label{color:#6a6a88;font-size:12px;border:1px solid #2a2a5a;border-radius:3px;padding:0 6px}' +
+    /* 3 ペイン: 左（いまは空）・中央（各ページの中身）・右（ほかの人の日本語化） */
+    'body.jpn3{display:grid;grid-template-columns:minmax(0,1fr);margin:0}' +
+    'body.jpn3>*{min-width:0}' +
+    'body.jpn3>.jpn-side{order:1}' +
+    'body.jpn3>.jpn-side.jpn-blank{display:none}' +
+    '.jpn-side{display:block;margin:0;background:#0b0b12;color:#e8e8f0;border-top:2px solid #2a2a5a;' +
+    'font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;font-size:14px;line-height:1.6;text-align:left}' +
+    '.jpn-side *{box-sizing:border-box}' +
+    '.jpn-side .jpn-pane{padding:16px}' +
+    '.jpn-side .jpn-ptitle{margin:0 0 10px;padding:0 0 6px;border-bottom:1px solid #2a2a5a;color:#55ffff;font-weight:bold;font-size:15px;letter-spacing:.05em}' +
+    '.jpn-side ul{list-style:none;margin:0;padding:0}' +
+    '.jpn-side li{margin:0 0 10px;padding:0;list-style:none}' +
+    '.jpn-side li::before{content:none}' +
+    '.jpn-side a{color:#ffd75a;text-decoration:none;background:none;border:0}' +
+    '.jpn-side a:hover{color:#fff}' +
+    '.jpn-side .jpn-note{display:block;color:#a0a0b8;font-size:12px}' +
+    '.jpn-side .jpn-none{margin:0;color:#6a6a88;font-size:13px}' +
+    '@media (min-width:960px){' +
+    'body.jpn3{grid-template-columns:200px minmax(0,1fr) 260px}' +
+    'body.jpn3>*{grid-column:2}' +
+    'body.jpn3>.jpn{grid-column:1/-1;grid-row:1}' +
+    'body.jpn3>.jpn-side,body.jpn3>.jpn-side.jpn-blank{display:block;grid-row:2/span 300;border-top:0}' +
+    'body.jpn3>.jpn-left{grid-column:1;border-right:1px solid #2a2a5a}' +
+    'body.jpn3>.jpn-right{grid-column:3;border-left:1px solid #2a2a5a}' +
+    '.jpn-side .jpn-pane{position:sticky;top:0;max-height:100vh;overflow:auto}' +
+    '}';
   if (!document.getElementById('jpn-style')) {
     var st = document.createElement('style');
     st.id = 'jpn-style';
@@ -194,4 +228,34 @@
   }
   el.className = 'jpn';
   el.innerHTML = '<div class="jpn-band">' + h + '</div>';
+
+  /* 3 ペイン。上の帯は上に残したまま、その下を左・中央・右に分ける。
+   * 中央は各ページの中身そのまま（ページは書き換えない）。左はいまは空。 */
+  if (el.parentNode === document.body && !document.getElementById('jpn-right')) {
+    var left = document.createElement('aside');
+    left.id = 'jpn-left';
+    left.className = 'jpn-side jpn-left jpn-blank';
+    left.innerHTML = '<div class="jpn-pane"></div>';
+
+    var r = '<div class="jpn-pane"><div class="jpn-ptitle">ほかの人の日本語化</div>';
+    if (OTHERS.length) {
+      r += '<ul>';
+      OTHERS.forEach(function (o) {
+        r += '<li>' + a(o.url, o.name) + (o.note ? '<span class="jpn-note">' + esc(o.note) + '</span>' : '') + '</li>';
+      });
+      r += '</ul>';
+    } else {
+      r += '<p class="jpn-none">準備中</p>';
+    }
+    r += '</div>';
+    var right = document.createElement('aside');
+    right.id = 'jpn-right';
+    right.className = 'jpn-side jpn-right';
+    right.setAttribute('aria-label', 'ほかの人の日本語化');
+    right.innerHTML = r;
+
+    document.body.insertBefore(right, el.nextSibling);
+    document.body.insertBefore(left, el.nextSibling);
+    document.body.classList.add('jpn3');
+  }
 })();
