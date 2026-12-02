@@ -107,6 +107,7 @@
     { name: 'シャドウ・オブ・ザ・ワーム', base: G + 'shadowofthewyrm-ja/', repo: 'shadowofthewyrm-ja' },
     { name: 'ダンジョン・クロウル・ストーンスープ', base: G + 'crawl-ja/', repo: 'crawl-ja',
       pages: [['', '日本語版'], [G + 'dcss/', 'スポイラー'], [G + 'dcss/wiki/', 'Wiki 翻訳']] },
+    { name: 'エメラルドウッズ', base: G + 'emeraldwoods-ja/', repo: 'emeraldwoods-ja' },
     { name: 'FroxComposband HD 単体版', base: G + 'frox-hd2d-solo/', repo: 'frox-hd2d-solo' },
     { name: '変愚蛮怒HD 単体版', base: G + 'hengband-hd2d-solo/', repo: 'hengband-hd2d-solo' }
   ];
