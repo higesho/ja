@@ -86,7 +86,7 @@
     { name: 'スター・ウォーズ KOTOR', label: 'スター・ウォーズ ナイツ・オブ・ジ・オールド・リパブリック シリーズ', base: G + 'kotor-ja/', repo: 'kotor-ja', titles: [
       ['kotor1/', 'ナイツ・オブ・ジ・オールド・リパブリック'], ['kotor2/', 'ナイツ・オブ・ジ・オールド・リパブリック II']] },
     { name: 'Fallout', label: 'Fallout シリーズ', base: G + 'fallout-ja/', repo: 'fallout-ja', titles: [
-      ['tactics/', 'Fallout Tactics']] }
+      ['tactics/', 'Fallout Tactics'], ['shelter/', 'Fallout Shelter']] }
   ];
 
   /* 単体の作品: pages はそのサイトの中のページ（あれば） */
