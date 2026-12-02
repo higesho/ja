@@ -127,7 +127,8 @@
     { name: 'Legend of Grimrock 2 日本語化パッチ', url: 'https://fugashi.net/mods/legend-of-grimrock-2' },
     { name: 'Risen 日本語化MOD', url: 'https://fugashi.net/mods/risen' },
     { name: 'Underrail 日本語化MOD（試作版）', url: 'https://fugashi.net/mods/underrail' },
-    { name: 'Morrowind 日本語版', url: 'https://nettoge.com/openmw-morrowind-japanese/' }
+    { name: 'Morrowind 日本語版', url: 'https://nettoge.com/openmw-morrowind-japanese/' },
+    { name: 'Caves of Qud 日本語化MOD', url: 'https://steamcommunity.com/sharedfiles/filedetails/?id=3718988020', note: 'Steam ワークショップ' }
   ];
 
   function abs(base, u) { return /^https?:/.test(u) ? u : base + u; }
