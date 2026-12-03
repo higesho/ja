@@ -131,7 +131,9 @@
     { name: 'Risen 日本語化MOD', url: 'https://fugashi.net/mods/risen' },
     { name: 'Underrail 日本語化MOD（試作版）', url: 'https://fugashi.net/mods/underrail' },
     { name: 'Morrowind 日本語版', url: 'https://nettoge.com/openmw-morrowind-japanese/' },
-    { name: 'Caves of Qud 日本語化MOD', url: 'https://steamcommunity.com/sharedfiles/filedetails/?id=3718988020', note: 'Steam ワークショップ' }
+    { name: 'Caves of Qud 日本語化MOD', url: 'https://steamcommunity.com/sharedfiles/filedetails/?id=3718988020', note: 'Steam ワークショップ' },
+    { name: 'Zork 1～3 日本語化', url: 'https://zenmai.pages.dev/',
+      more: [['紹介記事', 'https://note.com/msonrm/n/nd0344f46b999'], ['本体', 'https://zenmai.pages.dev/']] }
   ];
 
   function abs(base, u) { return /^https?:/.test(u) ? u : base + u; }
