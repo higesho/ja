@@ -134,7 +134,8 @@
     { name: 'Morrowind 日本語版', url: 'https://nettoge.com/openmw-morrowind-japanese/' },
     { name: 'Caves of Qud 日本語化MOD', url: 'https://steamcommunity.com/sharedfiles/filedetails/?id=3718988020', note: 'Steam ワークショップ' },
     { name: 'Zork 1～3 日本語化', url: 'https://zenmai.pages.dev/',
-      more: [['紹介記事', 'https://note.com/msonrm/n/nd0344f46b999'], ['本体', 'https://zenmai.pages.dev/']] }
+      more: [['紹介記事', 'https://note.com/msonrm/n/nd0344f46b999'], ['本体', 'https://zenmai.pages.dev/']] },
+    { name: 'Roadwarden 日本語化パッチ', url: 'https://fugashi.net/mods/roadwarden' }
   ];
 
   function abs(base, u) { return /^https?:/.test(u) ? u : base + u; }
