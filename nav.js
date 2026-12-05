@@ -116,6 +116,7 @@
     { name: 'IVAN（イワン）', base: G + 'ivan-ja/', repo: 'ivan-ja' },
     { name: 'Darkest Hour', base: G + 'darkesthour-ja/', repo: 'darkesthour-ja' },
     { name: 'ドラッケン', base: G + 'drakkhen-ja/', repo: 'drakkhen-ja' },
+    { name: 'ドラゴンビュー', base: G + 'dragonview-ja/', repo: 'dragonview-ja' },
     { name: 'FroxComposband HD 単体版', base: G + 'frox-hd2d-solo/', repo: 'frox-hd2d-solo' },
     { name: '変愚蛮怒HD 単体版', base: G + 'hengband-hd2d-solo/', repo: 'hengband-hd2d-solo' }
   ];
