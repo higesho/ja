@@ -141,7 +141,9 @@
     { name: 'Zork 1～3 日本語化', url: 'https://zenmai.pages.dev/',
       more: [['紹介記事', 'https://note.com/msonrm/n/nd0344f46b999'], ['本体', 'https://zenmai.pages.dev/']] },
     { name: 'Roadwarden 日本語化パッチ', url: 'https://fugashi.net/mods/roadwarden' },
-    { name: 'Dragon Age II 日本語化MOD', url: 'https://www.nexusmods.com/dragonage2/mods/4698', note: 'Nexus Mods' }
+    { name: 'Dragon Age II 日本語化MOD', url: 'https://www.nexusmods.com/dragonage2/mods/4698', note: 'Nexus Mods' },
+    { name: 'Civilization III 日本語化パッチ（Steam 版）', url: 'https://github.com/tachigigas-sys/civ3-/releases/tag/v1.0.0',
+      more: [['配布（GitHub）', 'https://github.com/tachigigas-sys/civ3-/releases/tag/v1.0.0'], ['紹介ポスト', 'https://x.com/sochin6/status/2098054660020130257']] }
   ];
 
   function abs(base, u) { return /^https?:/.test(u) ? u : base + u; }
