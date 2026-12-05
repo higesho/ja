@@ -88,7 +88,9 @@
     { name: 'Fallout', label: 'Fallout シリーズ', base: G + 'fallout-ja/', repo: 'fallout-ja', titles: [
       ['tactics/', 'Fallout Tactics'], ['shelter/', 'Fallout Shelter']] },
     { name: 'ドラゴンエイジ', label: 'ドラゴンエイジ シリーズ', base: G + 'dragonage-ja/', repo: 'dragonage-ja', titles: [
-      ['origins/', 'ドラゴンエイジ：オリジンズ']] }
+      ['origins/', 'ドラゴンエイジ：オリジンズ']] },
+    { name: 'ドラッケン', label: 'ドラッケン シリーズ', base: G + 'drakkhen-series-ja/', repo: 'drakkhen-series-ja', titles: [
+      [G + 'drakkhen-ja/', 'ドラッケン', 'drakkhen-ja'], [G + 'dragonview-ja/', 'ドラゴンビュー', 'dragonview-ja']] }
   ];
 
   /* 単体の作品: pages はそのサイトの中のページ（あれば） */
@@ -115,8 +117,6 @@
     { name: 'ヘクスプロア', base: G + 'hexplore-ja/', repo: 'hexplore-ja' },
     { name: 'IVAN（イワン）', base: G + 'ivan-ja/', repo: 'ivan-ja' },
     { name: 'Darkest Hour', base: G + 'darkesthour-ja/', repo: 'darkesthour-ja' },
-    { name: 'ドラッケン', base: G + 'drakkhen-ja/', repo: 'drakkhen-ja' },
-    { name: 'ドラゴンビュー', base: G + 'dragonview-ja/', repo: 'dragonview-ja' },
     { name: 'FroxComposband HD 単体版', base: G + 'frox-hd2d-solo/', repo: 'frox-hd2d-solo' },
     { name: '変愚蛮怒HD 単体版', base: G + 'hengband-hd2d-solo/', repo: 'hengband-hd2d-solo' }
   ];
