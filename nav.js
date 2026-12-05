@@ -108,6 +108,7 @@
     { name: 'ダンジョンズ・オブ・ドレッドモア', base: G + 'dredmor-ja/', repo: 'dredmor-ja' },
     { name: 'シャドウ・オブ・ザ・ワーム', base: G + 'shadowofthewyrm-ja/', repo: 'shadowofthewyrm-ja' },
     { name: 'ジェイド・エンパイア', base: G + 'jadeempire-ja/', repo: 'jadeempire-ja' },
+    { name: 'アルファ・ケンタウリ', base: G + 'alphacentauri-ja/', repo: 'alphacentauri-ja' },
     { name: 'ダンジョン・クロウル・ストーンスープ', base: G + 'crawl-ja/', repo: 'crawl-ja',
       pages: [['', '日本語版'], [G + 'dcss/', 'スポイラー'], [G + 'dcss/wiki/', 'Wiki 翻訳']] },
     { name: 'エメラルドウッズ', base: G + 'emeraldwoods-ja/', repo: 'emeraldwoods-ja' },
