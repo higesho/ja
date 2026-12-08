@@ -94,7 +94,7 @@
     { name: 'スペルフォース', label: 'スペルフォース シリーズ', base: G + 'spellforce-ja/', repo: 'spellforce-ja', titles: [
       ['sf1/', 'スペルフォース'], ['sf2/', 'スペルフォース2'], ['sf2fid/', 'スペルフォース2 フェイス・イン・デスティニー']] },
     { name: 'エスカロン', label: 'エスカロン シリーズ', base: G + 'eschalon-ja/', repo: 'eschalon-ja', titles: [
-      ['book1/', 'エスカロン ブックI']] }
+      ['book1/', 'エスカロン ブックI'], ['book2/', 'エスカロン ブックII']] }
   ];
 
   /* 単体の作品: pages はそのサイトの中のページ（あれば） */
