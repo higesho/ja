@@ -90,7 +90,9 @@
     { name: 'ドラゴンエイジ', label: 'ドラゴンエイジ シリーズ', base: G + 'dragonage-ja/', repo: 'dragonage-ja', titles: [
       ['origins/', 'ドラゴンエイジ：オリジンズ']] },
     { name: 'ドラッケン', label: 'ドラッケン シリーズ', base: G + 'drakkhen-series-ja/', repo: 'drakkhen-series-ja', titles: [
-      [G + 'drakkhen-ja/', 'ドラッケン', 'drakkhen-ja'], [G + 'dragonview-ja/', 'ドラゴンビュー', 'dragonview-ja']] }
+      [G + 'drakkhen-ja/', 'ドラッケン', 'drakkhen-ja'], [G + 'dragonview-ja/', 'ドラゴンビュー', 'dragonview-ja']] },
+    { name: 'スペルフォース', label: 'スペルフォース シリーズ', base: G + 'spellforce-ja/', repo: 'spellforce-ja', titles: [
+      ['sf1/', 'スペルフォース'], ['sf2/', 'スペルフォース2']] }
   ];
 
   /* 単体の作品: pages はそのサイトの中のページ（あれば） */
@@ -118,7 +120,6 @@
     { name: 'ヘクスプロア', base: G + 'hexplore-ja/', repo: 'hexplore-ja' },
     { name: 'IVAN（イワン）', base: G + 'ivan-ja/', repo: 'ivan-ja' },
     { name: 'Darkest Hour', base: G + 'darkesthour-ja/', repo: 'darkesthour-ja' },
-    { name: 'スペルフォース', base: G + 'spellforce-ja/', repo: 'spellforce-ja' },
     { name: 'FroxComposband HD 単体版', base: G + 'frox-hd2d-solo/', repo: 'frox-hd2d-solo' },
     { name: '変愚蛮怒HD 単体版', base: G + 'hengband-hd2d-solo/', repo: 'hengband-hd2d-solo' }
   ];
