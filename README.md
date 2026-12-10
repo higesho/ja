@@ -11,3 +11,4 @@
 <header class="jpn" id="jpn"><div class="jpn-band"><a class="jpn-home" href="https://higesho.github.io/ja/">日本語化プロジェクト</a></div></header>
 <script src="https://higesho.github.io/ja/nav.js"></script>
 ```
+
