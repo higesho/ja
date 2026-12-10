@@ -52,7 +52,7 @@
     { name: 'アローン・イン・ザ・ダーク', label: 'アローン・イン・ザ・ダーク シリーズ', base: G + 'aitd-ja/', repo: 'aitd-ja', titles: [
       ['aitd1/', '第1作'], ['aitd2/', '第2作'], ['aitd3/', '第3作']] },
     { name: 'ジャグド・アライアンス', label: 'ジャグド・アライアンス シリーズ', base: G + 'jagged-alliance-ja/', repo: 'jagged-alliance-ja', titles: [
-      ['ja1/', '第1作']] },
+      ['ja1/', '第1作'], ['dg/', 'デッドリーゲーム'], ['ja2/', '第2作']] },
     { name: 'エルダースクロールズ', label: 'エルダースクロールズ シリーズ', base: G + 'tes-ja/', repo: 'tes-ja', titles: [
       ['arena/', 'アリーナ'], ['daggerfall/', 'ダガーフォール']] },
     { name: 'アルカニア', label: 'レルムズ・オブ・アルカニア シリーズ', base: G + 'arkania-ja/', repo: 'arkania-ja', titles: [
