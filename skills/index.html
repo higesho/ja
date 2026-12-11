@@ -1,0 +1,819 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ゲーム翻訳スキル — PC ゲームの翻訳パッチを作るための Claude スキル</title>
+<meta name="description" content="PC ゲームの翻訳パッチを作るための Claude スキル。日本語・英語・中国語・韓国語・ドイツ語・フランス語・スペイン語・ポルトガル語・イタリア語・ロシア語・ポーランド語・トルコ語の 13 言語版。Claude skills for building translation patches for PC games, in 13 target languages.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ゲーム翻訳スキル / Game Localization Skills">
+<meta property="og:description" content="PC ゲームの翻訳パッチを作るための Claude スキル（13 言語版） / Claude skills for building translation patches for PC games (13 languages)">
+<meta property="og:url" content="https://higesho.github.io/ja/skills/">
+<link rel="stylesheet" href="../style.css">
+<style>
+  body { font-family: system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  html:lang(ja) body { font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif; }
+  html:lang(ko) body { font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; }
+  html:lang(zh-Hant) body { font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif; }
+  html:lang(zh-Hans) body { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; }
+  .langbar { display: flex; justify-content: flex-end; align-items: center; gap: 8px; padding-top: 16px; font-size: 0.9rem; color: var(--muted); }
+  .langbar select { background: var(--panel); color: var(--text); border: 1px solid var(--line); padding: 4px 8px; font: inherit; }
+  .hero { padding-top: 16px; }
+  .skills { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+  .skills li { border-color: var(--line); }
+  .skills li.mine { border-color: var(--cyan); }
+  .skills .native { font-weight: bold; font-size: 1.3rem; line-height: 1.4; }
+  .skills .orig { display: block; }
+  .skills .chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px; }
+  .skills .chips span { font-size: 0.75rem; color: var(--muted); border: 1px solid var(--line); padding: 0 6px; font-family: Consolas, Menlo, monospace; }
+  .skills .more { display: flex; flex-wrap: wrap; gap: 0 14px; }
+  .text li b { color: var(--gold); font-weight: normal; }
+</style>
+</head>
+<body>
+<header class="jpn" id="jpn"><div class="jpn-band"><a class="jpn-home" href="https://higesho.github.io/ja/">日本語化プロジェクト</a></div></header>
+<script src="https://higesho.github.io/ja/nav.js?v=20261211a"></script>
+
+<main class="band">
+<div class="langbar"><label for="lang" data-i="lang">表示言語</label><select id="lang"></select></div>
+
+<section class="hero">
+<h1 data-i="h1">ゲーム翻訳スキル</h1>
+<p class="tag" data-i="lead">PC ゲームの翻訳パッチを作るための Claude スキル（作業の手順書）です。DOS の作品から Unity・Unreal などの新しいエンジンまで、英語の PC ゲーム約 100 本を日本語化した経験から、調べ方・テキストの差し替え・文字コードとフォント・翻訳・テスト・公開までのやり方と判断、落とし穴をまとめ、訳す先の言語ごとに書き直しました。各言語版には、その言語について出典付きで調べた知識も入っています。</p>
+</section>
+
+<h2 data-i="pick">訳す先の言語を選ぶ</h2>
+<p class="lead-note" data-i="pickNote">スキルはどれも、SKILL.md と参考ファイルからなるフォルダーです。各言語版には、その言語を<i>元の言語</i>として訳すときのメモも入っています。</p>
+<ul class="titles skills" id="skills"></ul>
+<noscript><ul>
+  <li><a href="https://github.com/higesho/jp-localization-skill">日本語 (jp-localization-skill)</a> — <a href="https://github.com/higesho/jp-localization-skill/tree/main/en">English edition</a></li>
+  <li><a href="https://github.com/higesho/en-localization-skill">English</a></li>
+  <li><a href="https://github.com/higesho/zh-hans-localization-skill">简体中文</a></li>
+  <li><a href="https://github.com/higesho/zh-hant-localization-skill">繁體中文</a></li>
+  <li><a href="https://github.com/higesho/ko-localization-skill">한국어</a></li>
+  <li><a href="https://github.com/higesho/de-localization-skill">Deutsch</a></li>
+  <li><a href="https://github.com/higesho/fr-localization-skill">Français</a></li>
+  <li><a href="https://github.com/higesho/es-localization-skill">Español</a></li>
+  <li><a href="https://github.com/higesho/pt-localization-skill">Português</a></li>
+  <li><a href="https://github.com/higesho/it-localization-skill">Italiano</a></li>
+  <li><a href="https://github.com/higesho/ru-localization-skill">Русский</a></li>
+  <li><a href="https://github.com/higesho/pl-localization-skill">Polski</a></li>
+  <li><a href="https://github.com/higesho/tr-localization-skill">Türkçe</a></li>
+</ul></noscript>
+
+<div class="text">
+<h2 data-i="inside">スキルに入っていること</h2>
+<ul data-i="insideL">
+  <li><b>調査</b>：実行ファイルの形式とエンジンの見分け方、テキストとフォントの探し方</li>
+  <li><b>差し替え</b>：プロキシ DLL、リソースの作り直し、実行中のフック、ムービーの字幕</li>
+  <li><b>文字コードとフォント</b>：訳す先の言語の文字、グリフの追加、改行、文章の伸び</li>
+  <li><b>翻訳</b>：抽出 → LLM での並列翻訳 → 結合 → 表記の統一、訳してはいけない文字列</li>
+  <li><b>対訳チェック</b>：原文と訳文を一行ずつ見比べる手順と、スクリプトで見つけられる誤り</li>
+  <li><b>テスト</b>：ゲームを裏で動かして入力を送り、画面に描かれた文字を記録して確かめる仕組み</li>
+  <li><b>公開と報告への対応</b>：公開前のチェック表、不具合報告の受け方、再発の防止</li>
+  <li><b>言語ノート</b>：その言語の表記・書式・ゲーム用語などを、出典付きでまとめたもの</li>
+  <li><b>元の言語のノート</b>：その言語の作品を訳すときに気をつけること</li>
+</ul>
+
+<h2 data-i="policy">翻訳の方針</h2>
+<p data-i="policyP">どの言語版も、その言語を使う人たちが実際に書き、読んでいる表現を基準にしています。</p>
+<ul data-i="policyL">
+  <li>手本にするのは実際の使われ方です。その言語で出ているゲーム・プラットフォーム・本・コミュニティで使われている言葉を基準にします。</li>
+  <li>企業のスタイルガイド（Microsoft・Netflix など）は、その会社の社内ルールとして記録し、文化そのものとは扱いません。実際の使われ方と食い違うときは両方を書いています。</li>
+  <li>文法上の性・敬語・呼びかけは、その言語の自然な形で使います。主人公の性別で文が変わる言語では、性別ごとに文を用意します。中立的な言い回しへの書き換えは既定にしていません。</li>
+  <li>確かめられなかった事柄は「未確認」と書いてあります。パッチを公開する前に、その言語を母語とする人に読んでもらうことをおすすめします。</li>
+</ul>
+
+<h2 data-i="use">使い方</h2>
+<ul data-i="useL">
+  <li><b>Claude Code</b>：リポジトリの中のスキルのフォルダー（例：<code>jp-localization</code>）を <code>~/.claude/skills/</code> か、プロジェクトの <code>.claude/skills/</code> に置きます。「このゲームを日本語化して」のような依頼で読み込まれます。</li>
+  <li><b>Claude アプリ（claude.ai など）</b>：スキルのフォルダーを zip にして、スキルのアップロード機能で追加します。</li>
+  <li>人が読む手順書としても使えます。</li>
+</ul>
+
+<h2 data-i="notes">注意</h2>
+<ul data-i="notesL">
+  <li>手順書に出てくる事例は日本語化の作業から取ったものです。エンジンの技術はそのまま使えますが、必ず実際のゲームと版で確かめてください。</li>
+  <li>パッチを作って配るときは、各ゲームの利用規約と著作権を守ってください。原作のプログラムやデータは配布物に入れず、フォントは再配布を許すライセンスのものだけを使います。オンライン機能のあるゲームには特に気をつけてください。</li>
+  <li>リポジトリには道具（スクリプト）は入っていません。手順書の中のスクリプト名は、元のプロジェクトでの作業上の名前です。</li>
+</ul>
+
+<h2 data-i="license">ライセンス</h2>
+<p data-i="licenseB"><a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>：自由に使い、書き換え、配り直せます。</p>
+</div>
+</main>
+
+<footer class="foot"><div class="band">
+  <p data-i="foot1">非公式のファンプロジェクトです。Claude は Anthropic の製品です。このページとスキルは Anthropic とは関係ありません。</p>
+  <p data-i="foot2">各ゲームの名前は、それぞれの権利者の商標です。</p>
+</div></footer>
+
+<script>
+(function () {
+  var GH = 'https://github.com/higesho/';
+  var CC0 = '<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>';
+
+  /* 訳す先の言語ごとのスキル（表示順） */
+  var SKILLS = [
+    { code: 'ja', native: '日本語', repo: 'jp-localization-skill', vars: ['ja-JP'], src: 'en', enEd: true },
+    { code: 'en', native: 'English', repo: 'en-localization-skill', vars: ['en-US', 'en-GB'], src: 'many' },
+    { code: 'zh-Hans', native: '简体中文', repo: 'zh-hans-localization-skill', vars: ['zh-CN'], src: 'en' },
+    { code: 'zh-Hant', native: '繁體中文', repo: 'zh-hant-localization-skill', vars: ['zh-TW', 'zh-HK'], src: 'en' },
+    { code: 'ko', native: '한국어', repo: 'ko-localization-skill', vars: ['ko-KR'], src: 'en' },
+    { code: 'de', native: 'Deutsch', repo: 'de-localization-skill', vars: ['de-DE', 'de-AT', 'de-CH'], src: 'en' },
+    { code: 'fr', native: 'Français', repo: 'fr-localization-skill', vars: ['fr-FR', 'fr-CA'], src: 'en' },
+    { code: 'es', native: 'Español', repo: 'es-localization-skill', vars: ['es-ES', 'es-419'], src: 'en' },
+    { code: 'pt', native: 'Português', repo: 'pt-localization-skill', vars: ['pt-BR', 'pt-PT'], src: 'en' },
+    { code: 'it', native: 'Italiano', repo: 'it-localization-skill', vars: ['it-IT', 'it-CH'], src: 'en' },
+    { code: 'ru', native: 'Русский', repo: 'ru-localization-skill', vars: ['ru-RU'], src: 'en' },
+    { code: 'pl', native: 'Polski', repo: 'pl-localization-skill', vars: ['pl-PL'], src: 'en' },
+    { code: 'tr', native: 'Türkçe', repo: 'tr-localization-skill', vars: ['tr-TR'], src: 'en' }
+  ];
+
+  /* 表示言語（選択肢の並び） */
+  var UI = [
+    ['ja', '日本語'], ['en', 'English'], ['zh-Hans', '简体中文'], ['zh-Hant', '繁體中文'], ['ko', '한국어'],
+    ['de', 'Deutsch'], ['fr', 'Français'], ['es', 'Español'], ['pt-BR', 'Português (Brasil)'],
+    ['pt-PT', 'Português (Portugal)'], ['it', 'Italiano'], ['ru', 'Русский'], ['pl', 'Polski'], ['tr', 'Türkçe']
+  ];
+
+  /* 日本語はページの中の文をそのまま使う（ここには HTML にない分だけ） */
+  var T = {
+    ja: { t: document.title, srcEn: '英語から', srcMany: '日本語・中国語・韓国語・ドイツ語・フランス語などから',
+      enEd: '英語版', yours: 'あなたの言語' },
+
+    en: {
+      t: 'Game Localization Skills — Claude skills for building translation patches for PC games',
+      lang: 'Language',
+      h1: 'Game Localization Skills',
+      lead: 'Claude skills (working manuals) for building translation patches for PC games. They collect the techniques, decisions and pitfalls from translating about 100 English PC games into Japanese, from DOS titles to newer engines such as Unity and Unreal: investigation, text injection, encodings and fonts, translation, testing and release. Each edition is rewritten for its target language and includes sourced notes on that language.',
+      pick: 'Choose the language to translate into',
+      pickNote: 'Each skill is a folder with a SKILL.md file and reference files. Every edition also contains notes for translating <i>from</i> that language.',
+      srcEn: 'From English', srcMany: 'From Japanese, Chinese, Korean, German, French and other languages',
+      enEd: 'English edition', yours: 'Your language',
+      inside: 'What the skills cover',
+      insideL: [
+        '<b>Investigation</b>: telling executable formats and engines apart, finding text and fonts',
+        '<b>Injection</b>: proxy DLLs, rebuilding resources, runtime hooks, movie subtitles',
+        '<b>Encodings and fonts</b>: the target language\'s characters, adding glyphs, line breaking, text expansion',
+        '<b>Translation</b>: extraction → parallel LLM translation → merge → normalization; strings that must not be translated',
+        '<b>Bilingual review</b>: comparing source and translation line by line, and the errors a script can catch',
+        '<b>Testing</b>: running the game in the background, sending it input, logging and checking the text it draws',
+        '<b>Release and bug reports</b>: pre-release checklist, handling bug reports, preventing repeats',
+        '<b>Language notes</b>: sourced facts on the language\'s spelling, formats, game terms and more',
+        '<b>Source-language notes</b>: what to watch for when that language is the one you translate from'
+      ],
+      policy: 'Translation policy',
+      policyP: 'Every edition takes as its standard the language as its speakers actually write and read it.',
+      policyL: [
+        'Real usage comes first: the words used in games, platforms, books and communities in that language.',
+        'Corporate style guides (Microsoft, Netflix and others) are recorded as those companies\' house style, not as the culture itself. Where they disagree with real usage, both are given.',
+        'Grammatical gender, honorifics and forms of address are used the way the language naturally uses them. In languages where a line changes with the player character\'s gender, a separate line is written for each. Rewording into neutral phrasing is not the default.',
+        'Facts that could not be confirmed are marked as unconfirmed. Before you publish a patch, have a native speaker read it.'
+      ],
+      use: 'How to use',
+      useL: [
+        '<b>Claude Code</b>: put the skill folder from the repository (for example <code>en-localization</code>) in <code>~/.claude/skills/</code> or in a project\'s <code>.claude/skills/</code>. Claude loads it for requests such as "translate this game into English".',
+        '<b>Claude apps (claude.ai etc.)</b>: zip the skill folder and add it with the skill upload feature.',
+        'It also works as a plain manual for people.'
+      ],
+      notes: 'Notes',
+      notesL: [
+        'The cases cited come from Japanese localization work. The engine techniques carry over, but always verify them on the actual game and edition.',
+        'When you make and distribute patches, respect each game\'s EULA and copyright. Do not ship the original program or data, and use only fonts whose license allows redistribution. Take extra care with games that have online features.',
+        'The repositories contain no tools. Script names in the manuals are working names from the original projects.'
+      ],
+      license: 'License', licenseB: CC0 + ': free to use, modify and redistribute.',
+      foot1: 'An unofficial fan project. Claude is a product of Anthropic; this page and these skills are not affiliated with Anthropic.',
+      foot2: 'Game titles are trademarks of their respective owners.'
+    },
+
+    'zh-Hans': {
+      t: '游戏翻译技能 — 用于制作 PC 游戏翻译补丁的 Claude 技能',
+      lang: '显示语言',
+      h1: '游戏翻译技能',
+      lead: '这是用于制作 PC 游戏翻译补丁的 Claude 技能（工作手册）。内容来自把约 100 款英文 PC 游戏翻译成日文的经验，涵盖从 DOS 时代的作品到 Unity、Unreal 等较新引擎的调查、文本替换、编码与字体、翻译、测试和发布的做法、判断与常见陷阱，并按目标语言分别改写。每个语言版还收录了附带出处的该语言资料。',
+      pick: '选择要翻译成的语言',
+      pickNote: '每个技能都是一个包含 SKILL.md 和参考文件的文件夹。各语言版还附有以该语言为<i>原文</i>进行翻译时的注意事项。',
+      srcEn: '从英文', srcMany: '从日文、中文、韩文、德文、法文等',
+      enEd: '英文版', yours: '你的语言',
+      inside: '技能涵盖的内容',
+      insideL: [
+        '<b>调查</b>：辨别可执行文件格式和引擎，找出文本和字体',
+        '<b>替换</b>：代理 DLL、重建资源、运行时挂钩（hook）、视频字幕',
+        '<b>编码与字体</b>：目标语言的字符、添加字形、换行、文本长度变化',
+        '<b>翻译</b>：提取 → 用 LLM 并行翻译 → 合并 → 统一用词；不能翻译的字符串',
+        '<b>对照校对</b>：逐行比对原文和译文的步骤，以及能用脚本发现的错误',
+        '<b>测试</b>：在后台运行游戏并发送输入，记录并检查屏幕上绘制的文字',
+        '<b>发布与反馈处理</b>：发布前检查表、处理错误反馈、防止问题复发',
+        '<b>语言笔记</b>：附带出处整理该语言的书写、格式、游戏术语等',
+        '<b>原文语言笔记</b>：把该语言的游戏作为原文翻译时需要注意的地方'
+      ],
+      policy: '翻译方针',
+      policyP: '每个语言版都以该语言使用者实际书写和阅读的表达为准。',
+      policyL: [
+        '以实际用法为先：参考用该语言发行的游戏、平台、书籍和社区里实际使用的词语。',
+        '企业风格指南（Microsoft、Netflix 等）只作为该公司的内部规范记录，不等同于文化本身；与实际用法不同时两者并列。',
+        '语法上的性别、敬语和称呼，按该语言自然的方式使用。在台词随主角性别变化的语言中，为每种性别各写一句。默认不改写成中性措辞。',
+        '无法核实的内容都标为“未确认”。发布补丁前，建议请以该语言为母语的人通读一遍。'
+      ],
+      use: '使用方法',
+      useL: [
+        '<b>Claude Code</b>：把仓库中的技能文件夹（例如 <code>zh-hans-localization</code>）放到 <code>~/.claude/skills/</code> 或项目的 <code>.claude/skills/</code> 下。提出“把这个游戏翻译成简体中文”之类的请求时就会加载。',
+        '<b>Claude 应用（claude.ai 等）</b>：把技能文件夹压缩成 zip，通过技能上传功能添加。',
+        '也可以当作给人看的工作手册。'
+      ],
+      notes: '注意事项',
+      notesL: [
+        '手册中引用的案例来自日文本地化工作。引擎相关技术可以直接沿用，但请务必在实际的游戏和版本上确认。',
+        '制作和分发补丁时，请遵守各游戏的用户协议和版权。分发包中不要包含原作的程序或数据，字体只使用许可证允许再分发的。带有在线功能的游戏请格外小心。',
+        '仓库中不含工具（脚本）。手册里的脚本名称是原项目中的工作名称。'
+      ],
+      license: '许可', licenseB: CC0 + '：可自由使用、修改和再分发。',
+      foot1: '非官方的爱好者项目。Claude 是 Anthropic 的产品，本页面和这些技能与 Anthropic 无关。',
+      foot2: '各游戏名称是其权利人的商标。'
+    },
+
+    'zh-Hant': {
+      t: '遊戲翻譯技能 — 製作 PC 遊戲翻譯補丁的 Claude 技能',
+      lang: '顯示語言',
+      h1: '遊戲翻譯技能',
+      lead: '這是用來製作 PC 遊戲翻譯補丁的 Claude 技能（工作手冊）。內容來自將約 100 款英文 PC 遊戲翻成日文的經驗，涵蓋從 DOS 時代的作品到 Unity、Unreal 等較新引擎的調查、文字替換、編碼與字型、翻譯、測試與發布的做法、判斷和常見陷阱，並依目標語言分別改寫。每個語言版也收錄了附出處的該語言資料。',
+      pick: '選擇要翻譯成的語言',
+      pickNote: '每個技能都是一個包含 SKILL.md 與參考檔案的資料夾。各語言版也附有以該語言為<i>原文</i>進行翻譯時的注意事項。',
+      srcEn: '從英文', srcMany: '從日文、中文、韓文、德文、法文等',
+      enEd: '英文版', yours: '你的語言',
+      inside: '技能涵蓋的內容',
+      insideL: [
+        '<b>調查</b>：辨別執行檔格式與引擎，找出文字與字型',
+        '<b>替換</b>：代理 DLL、重建資源、執行期掛鉤（hook）、影片字幕',
+        '<b>編碼與字型</b>：目標語言的字元、新增字形、換行、文字長度變化',
+        '<b>翻譯</b>：擷取 → 以 LLM 平行翻譯 → 合併 → 統一用字；不可翻譯的字串',
+        '<b>對照審校</b>：逐行比對原文與譯文的步驟，以及可用腳本抓出的錯誤',
+        '<b>測試</b>：在背景執行遊戲並送出輸入，記錄並檢查畫面上繪出的文字',
+        '<b>發布與回報處理</b>：發布前檢查表、處理錯誤回報、防止問題再發生',
+        '<b>語言筆記</b>：附出處整理該語言的書寫、格式、遊戲用語等',
+        '<b>原文語言筆記</b>：把該語言的遊戲當作原文翻譯時要注意的地方'
+      ],
+      policy: '翻譯方針',
+      policyP: '每個語言版都以該語言使用者實際書寫與閱讀的表達為準。',
+      policyL: [
+        '以實際用法為優先：參考以該語言發行的遊戲、平台、書籍與社群實際使用的詞語。',
+        '企業風格指南（Microsoft、Netflix 等）只記錄為該公司的內部規範，不視為文化本身；與實際用法不同時兩者並列。',
+        '文法上的性別、敬語與稱呼，依該語言自然的方式使用。在台詞會隨主角性別改變的語言中，為每種性別各寫一句。預設不改寫成中性措辭。',
+        '無法查證的事項都標明「未確認」。公開補丁前，建議請以該語言為母語的人讀過一遍。'
+      ],
+      use: '使用方式',
+      useL: [
+        '<b>Claude Code</b>：把儲存庫中的技能資料夾（例如 <code>zh-hant-localization</code>）放進 <code>~/.claude/skills/</code> 或專案的 <code>.claude/skills/</code>。提出「把這款遊戲翻成繁體中文」之類的要求時就會載入。',
+        '<b>Claude 應用程式（claude.ai 等）</b>：把技能資料夾壓縮成 zip，用技能上傳功能加入。',
+        '也可以當作給人看的工作手冊。'
+      ],
+      notes: '注意事項',
+      notesL: [
+        '手冊中引用的案例來自日文在地化的工作。引擎相關技術可以直接沿用，但務必在實際的遊戲與版本上確認。',
+        '製作與散布補丁時，請遵守各遊戲的使用條款與著作權。散布檔中不要包含原作的程式或資料，字型只使用授權允許再散布的。有線上功能的遊戲請特別小心。',
+        '儲存庫裡沒有工具（腳本）。手冊中的腳本名稱是原專案的工作名稱。'
+      ],
+      license: '授權', licenseB: CC0 + '：可自由使用、修改與再散布。',
+      foot1: '非官方的愛好者專案。Claude 是 Anthropic 的產品，本頁與這些技能和 Anthropic 無關。',
+      foot2: '各遊戲名稱為其權利人的商標。'
+    },
+
+    ko: {
+      t: '게임 번역 스킬 — PC 게임 번역 패치를 만들기 위한 Claude 스킬',
+      lang: '표시 언어',
+      h1: '게임 번역 스킬',
+      lead: 'PC 게임 번역 패치를 만들기 위한 Claude 스킬(작업 매뉴얼)입니다. DOS 시절 게임부터 Unity·Unreal 같은 최신 엔진까지, 영어 PC 게임 약 100편을 일본어로 번역하며 쌓은 기법과 판단, 함정을 조사·텍스트 삽입·인코딩과 폰트·번역·테스트·배포 순서로 정리하고, 번역할 언어별로 다시 썼습니다. 각 언어판에는 그 언어에 대해 출처와 함께 조사한 내용도 들어 있습니다.',
+      pick: '번역할 언어를 고르세요',
+      pickNote: '각 스킬은 SKILL.md와 참고 파일로 이루어진 폴더입니다. 모든 언어판에는 그 언어를 <i>원문</i>으로 삼아 번역할 때의 메모도 들어 있습니다.',
+      srcEn: '영어에서', srcMany: '일본어·중국어·한국어·독일어·프랑스어 등에서',
+      enEd: '영어판', yours: '내 언어',
+      inside: '스킬에 담긴 내용',
+      insideL: [
+        '<b>조사</b>: 실행 파일 형식과 엔진 구별, 텍스트와 폰트 찾기',
+        '<b>삽입</b>: 프록시 DLL, 리소스 재구성, 런타임 후킹, 동영상 자막',
+        '<b>인코딩과 폰트</b>: 대상 언어의 문자, 글리프 추가, 줄바꿈, 텍스트 길이 변화',
+        '<b>번역</b>: 추출 → LLM 병렬 번역 → 병합 → 표기 통일, 번역하면 안 되는 문자열',
+        '<b>대조 검수</b>: 원문과 번역문을 한 줄씩 비교하는 절차와 스크립트로 잡을 수 있는 오류',
+        '<b>테스트</b>: 게임을 백그라운드에서 실행해 입력을 보내고, 화면에 그려진 글자를 기록해 확인하는 방법',
+        '<b>배포와 제보 대응</b>: 배포 전 점검표, 버그 제보 처리, 재발 방지',
+        '<b>언어 노트</b>: 그 언어의 표기·서식·게임 용어 등을 출처와 함께 정리한 자료',
+        '<b>원문 언어 노트</b>: 그 언어로 된 게임을 번역할 때 주의할 점'
+      ],
+      policy: '번역 방침',
+      policyP: '모든 언어판은 그 언어를 쓰는 사람들이 실제로 쓰고 읽는 표현을 기준으로 합니다.',
+      policyL: [
+        '실제 쓰임을 우선합니다. 그 언어로 나온 게임, 플랫폼, 책, 커뮤니티에서 실제로 쓰는 말을 본보기로 삼습니다.',
+        '기업 스타일 가이드(Microsoft, Netflix 등)는 그 회사의 사내 규칙으로 기록할 뿐, 문화 자체로 다루지 않습니다. 실제 쓰임과 다를 때는 둘 다 적었습니다.',
+        '문법상의 성, 높임법, 호칭은 그 언어에서 자연스러운 형태로 씁니다. 주인공의 성별에 따라 문장이 바뀌는 언어에서는 성별마다 문장을 따로 만듭니다. 중립적인 표현으로 바꿔 쓰는 것을 기본으로 하지 않습니다.',
+        '확인하지 못한 사항은 ‘미확인’으로 표시했습니다. 패치를 공개하기 전에 그 언어의 원어민에게 읽어 보게 하시기를 권합니다.'
+      ],
+      use: '사용법',
+      useL: [
+        '<b>Claude Code</b>: 저장소 안의 스킬 폴더(예: <code>ko-localization</code>)를 <code>~/.claude/skills/</code> 또는 프로젝트의 <code>.claude/skills/</code>에 넣습니다. "이 게임을 한국어로 번역해 줘" 같은 요청을 받으면 Claude가 불러옵니다.',
+        '<b>Claude 앱(claude.ai 등)</b>: 스킬 폴더를 zip으로 압축해 스킬 업로드 기능으로 추가합니다.',
+        '사람이 읽는 매뉴얼로도 쓸 수 있습니다.'
+      ],
+      notes: '주의 사항',
+      notesL: [
+        '매뉴얼에 나오는 사례는 일본어 번역 작업에서 가져온 것입니다. 엔진 기술은 그대로 통하지만, 반드시 실제 게임과 판본에서 확인하세요.',
+        '패치를 만들고 배포할 때는 각 게임의 이용 약관과 저작권을 지켜 주세요. 원작의 프로그램이나 데이터는 배포물에 넣지 말고, 재배포가 허용된 라이선스의 폰트만 쓰세요. 온라인 기능이 있는 게임은 특히 주의하세요.',
+        '저장소에는 도구(스크립트)가 들어 있지 않습니다. 매뉴얼에 나오는 스크립트 이름은 원래 프로젝트에서 쓰던 작업용 이름입니다.'
+      ],
+      license: '라이선스', licenseB: CC0 + ': 자유롭게 사용, 수정, 재배포할 수 있습니다.',
+      foot1: '비공식 팬 프로젝트입니다. Claude는 Anthropic의 제품이며, 이 페이지와 스킬은 Anthropic과 관계가 없습니다.',
+      foot2: '각 게임의 이름은 해당 권리자의 상표입니다.'
+    },
+
+    de: {
+      t: 'Skills für die Spiellokalisierung – Claude-Skills für Übersetzungspatches von PC-Spielen',
+      lang: 'Sprache',
+      h1: 'Skills für die Spiellokalisierung',
+      lead: 'Claude-Skills (Arbeitshandbücher) für die Erstellung von Übersetzungspatches für PC-Spiele. Sie bündeln Techniken, Entscheidungen und Stolperfallen aus der Übersetzung von rund 100 englischen PC-Spielen ins Japanische – von DOS-Titeln bis zu neueren Engines wie Unity und Unreal: Analyse, Texteinbindung, Zeichenkodierungen und Schriften, Übersetzung, Tests und Veröffentlichung. Jede Ausgabe ist für ihre Zielsprache neu geschrieben und enthält belegte Notizen zu dieser Sprache.',
+      pick: 'Wähle die Sprache, in die du übersetzen willst',
+      pickNote: 'Jeder Skill ist ein Ordner mit einer SKILL.md und Referenzdateien. Jede Ausgabe enthält außerdem Hinweise für Übersetzungen <i>aus</i> dieser Sprache.',
+      srcEn: 'Aus dem Englischen', srcMany: 'Aus dem Japanischen, Chinesischen, Koreanischen, Deutschen, Französischen und weiteren Sprachen',
+      enEd: 'Englische Ausgabe', yours: 'Deine Sprache',
+      inside: 'Was die Skills abdecken',
+      insideL: [
+        '<b>Analyse</b>: Formate ausführbarer Dateien und Engines erkennen, Texte und Schriften finden',
+        '<b>Einbindung</b>: Proxy-DLLs, Neuaufbau von Ressourcen, Laufzeit-Hooks, Untertitel für Videos',
+        '<b>Kodierung und Schriften</b>: die Zeichen der Zielsprache, Glyphen ergänzen, Zeilenumbruch, längere Texte',
+        '<b>Übersetzung</b>: Extraktion → parallele Übersetzung per LLM → Zusammenführung → Vereinheitlichung; Zeichenketten, die nicht übersetzt werden dürfen',
+        '<b>Zweisprachige Prüfung</b>: Ausgangstext und Übersetzung Zeile für Zeile vergleichen und Fehler, die ein Skript findet',
+        '<b>Tests</b>: das Spiel im Hintergrund laufen lassen, Eingaben senden, den gezeichneten Text protokollieren und prüfen',
+        '<b>Veröffentlichung und Fehlerberichte</b>: Checkliste vor dem Release, Umgang mit Fehlerberichten, Vorbeugung gegen Wiederholungen',
+        '<b>Sprachnotizen</b>: belegte Fakten zu Rechtschreibung, Formaten, Spielbegriffen und mehr',
+        '<b>Notizen zur Ausgangssprache</b>: worauf zu achten ist, wenn man aus dieser Sprache übersetzt'
+      ],
+      policy: 'Übersetzungsgrundsätze',
+      policyP: 'Maßstab ist in jeder Ausgabe die Sprache, wie man sie tatsächlich schreibt und liest.',
+      policyL: [
+        'Der tatsächliche Sprachgebrauch hat Vorrang: die Wörter, die Spiele, Plattformen, Bücher und Communitys in dieser Sprache wirklich verwenden.',
+        'Styleguides von Unternehmen (Microsoft, Netflix und andere) werden als Hausstil dieser Firmen festgehalten, nicht als die Kultur selbst. Wo sie vom tatsächlichen Gebrauch abweichen, werden beide genannt.',
+        'Grammatisches Geschlecht, Höflichkeitsformen und Anrede werden so verwendet, wie die Sprache es natürlich tut. In Sprachen, in denen sich ein Satz mit dem Geschlecht der Spielfigur ändert, gibt es für jedes Geschlecht einen eigenen Satz. Neutrale Umformulierungen sind nicht die Voreinstellung.',
+        'Was sich nicht belegen ließ, ist als unbestätigt markiert. Lass einen Patch vor der Veröffentlichung von jemandem lesen, der die Sprache als Muttersprache spricht.'
+      ],
+      use: 'Verwendung',
+      useL: [
+        '<b>Claude Code</b>: Lege den Skill-Ordner aus dem Repository (zum Beispiel <code>de-localization</code>) in <code>~/.claude/skills/</code> oder in den Ordner <code>.claude/skills/</code> eines Projekts. Claude lädt ihn bei Anfragen wie „Übersetze dieses Spiel ins Deutsche“.',
+        '<b>Claude-Apps (claude.ai usw.)</b>: Packe den Skill-Ordner als ZIP und füge ihn über die Upload-Funktion für Skills hinzu.',
+        'Er taugt auch als ganz normales Handbuch zum Lesen.'
+      ],
+      notes: 'Hinweise',
+      notesL: [
+        'Die zitierten Fälle stammen aus der Arbeit an japanischen Übersetzungen. Die Engine-Techniken lassen sich übertragen, prüfe sie aber immer am tatsächlichen Spiel und an der jeweiligen Version.',
+        'Beachte beim Erstellen und Verbreiten von Patches die EULA und das Urheberrecht jedes Spiels. Liefere weder das Originalprogramm noch Originaldaten mit und verwende nur Schriften, deren Lizenz die Weitergabe erlaubt. Sei bei Spielen mit Online-Funktionen besonders vorsichtig.',
+        'Die Repositorys enthalten keine Werkzeuge. Skriptnamen in den Handbüchern sind Arbeitsnamen aus den ursprünglichen Projekten.'
+      ],
+      license: 'Lizenz', licenseB: CC0 + ': Darf frei verwendet, verändert und weitergegeben werden.',
+      foot1: 'Ein inoffizielles Fanprojekt. Claude ist ein Produkt von Anthropic; diese Seite und die Skills stehen in keiner Verbindung zu Anthropic.',
+      foot2: 'Spieletitel sind Marken ihrer jeweiligen Inhaber.'
+    },
+
+    fr: {
+      t: 'Compétences de traduction de jeux – des compétences Claude pour créer des patchs de traduction de jeux PC',
+      lang: 'Langue',
+      h1: 'Compétences de traduction de jeux',
+      lead: 'Des compétences Claude (manuels de travail) pour créer des patchs de traduction de jeux PC. Elles rassemblent les techniques, les choix et les pièges tirés de la traduction en japonais d\'une centaine de jeux PC anglophones, des titres DOS aux moteurs plus récents comme Unity et Unreal : analyse, injection du texte, encodages et polices, traduction, tests et publication. Chaque édition est réécrite pour sa langue cible et comprend des notes sourcées sur cette langue.',
+      pick: 'Choisissez la langue vers laquelle traduire',
+      pickNote: 'Chaque compétence est un dossier contenant un fichier SKILL.md et des fichiers de référence. Chaque édition contient aussi des notes pour traduire <i>depuis</i> cette langue.',
+      srcEn: 'Depuis l\'anglais', srcMany: 'Depuis le japonais, le chinois, le coréen, l\'allemand, le français et d\'autres langues',
+      enEd: 'Édition anglaise', yours: 'Votre langue',
+      inside: 'Contenu des compétences',
+      insideL: [
+        '<b>Analyse</b> : reconnaître les formats d\'exécutable et les moteurs, trouver le texte et les polices',
+        '<b>Injection</b> : DLL proxy, reconstruction des ressources, hooks à l\'exécution, sous-titres des vidéos',
+        '<b>Encodages et polices</b> : les caractères de la langue cible, ajout de glyphes, retour à la ligne, allongement du texte',
+        '<b>Traduction</b> : extraction → traduction en parallèle par LLM → fusion → harmonisation ; chaînes à ne pas traduire',
+        '<b>Relecture bilingue</b> : comparer le texte source et la traduction ligne par ligne, et les erreurs qu\'un script peut repérer',
+        '<b>Tests</b> : faire tourner le jeu en arrière-plan, lui envoyer des entrées, journaliser et vérifier le texte qu\'il affiche',
+        '<b>Publication et signalements</b> : liste de contrôle avant publication, traitement des rapports de bugs, éviter que les bugs se reproduisent',
+        '<b>Notes sur la langue</b> : faits sourcés sur l\'orthographe, les formats, le vocabulaire du jeu vidéo, etc.',
+        '<b>Notes sur la langue source</b> : les points à surveiller quand on traduit depuis cette langue'
+      ],
+      policy: 'Principes de traduction',
+      policyP: 'Chaque édition prend pour référence la langue telle que ses locuteurs l\'écrivent et la lisent réellement.',
+      policyL: [
+        'L\'usage réel prime : les mots employés dans les jeux, les plateformes, les livres et les communautés de cette langue.',
+        'Les guides de style d\'entreprise (Microsoft, Netflix, etc.) sont consignés comme la charte maison de ces sociétés, et non comme la culture elle-même. Quand ils s\'écartent de l\'usage réel, les deux sont indiqués.',
+        'Le genre grammatical, les marques de politesse et les formes d\'adresse s\'emploient comme la langue le fait naturellement. Dans les langues où une réplique change selon le sexe du personnage joueur, une réplique est écrite pour chacun. La reformulation neutre n\'est pas la règle par défaut.',
+        'Ce qui n\'a pas pu être vérifié est signalé comme non confirmé. Avant de publier un patch, faites-le relire par un locuteur natif.'
+      ],
+      use: 'Utilisation',
+      useL: [
+        '<b>Claude Code</b> : placez le dossier de la compétence, tiré du dépôt (par exemple <code>fr-localization</code>), dans <code>~/.claude/skills/</code> ou dans le dossier <code>.claude/skills/</code> d\'un projet. Claude le charge pour des demandes comme « Traduis ce jeu en français ».',
+        '<b>Applications Claude (claude.ai, etc.)</b> : compressez le dossier de la compétence en ZIP et ajoutez-le avec la fonction d\'import de compétences.',
+        'Elle se lit aussi comme un simple manuel.'
+      ],
+      notes: 'Remarques',
+      notesL: [
+        'Les cas cités proviennent de travaux de traduction en japonais. Les techniques liées aux moteurs se transposent, mais vérifiez-les toujours sur le jeu et l\'édition concernés.',
+        'Pour créer et diffuser des patchs, respectez le CLUF et les droits d\'auteur de chaque jeu. Ne distribuez ni le programme ni les données d\'origine, et n\'utilisez que des polices dont la licence autorise la redistribution. Soyez particulièrement prudent avec les jeux qui ont des fonctions en ligne.',
+        'Les dépôts ne contiennent aucun outil. Les noms de scripts cités dans les manuels sont des noms de travail issus des projets d\'origine.'
+      ],
+      license: 'Licence', licenseB: CC0 + ' : libre d\'utilisation, de modification et de redistribution.',
+      foot1: 'Projet de fan non officiel. Claude est un produit d\'Anthropic ; cette page et ces compétences ne sont pas affiliées à Anthropic.',
+      foot2: 'Les noms des jeux sont des marques de leurs propriétaires respectifs.'
+    },
+
+    es: {
+      t: 'Habilidades de traducción de juegos — habilidades de Claude para crear parches de traducción de juegos de PC',
+      lang: 'Idioma',
+      h1: 'Habilidades de traducción de juegos',
+      lead: 'Habilidades de Claude (manuales de trabajo) para crear parches de traducción de juegos de PC. Reúnen las técnicas, decisiones y trampas de traducir al japonés unos 100 juegos de PC en inglés, desde títulos de DOS hasta motores más recientes como Unity y Unreal: investigación, inserción del texto, codificaciones y fuentes tipográficas, traducción, pruebas y publicación. Cada edición está reescrita para su idioma de destino e incluye notas documentadas sobre ese idioma.',
+      pick: 'Elige el idioma al que quieres traducir',
+      pickNote: 'Cada habilidad es una carpeta con un archivo SKILL.md y archivos de referencia. Todas las ediciones incluyen además notas para traducir <i>desde</i> ese idioma.',
+      srcEn: 'Desde el inglés', srcMany: 'Desde el japonés, el chino, el coreano, el alemán, el francés y otros idiomas',
+      enEd: 'Edición en inglés', yours: 'Tu idioma',
+      inside: 'Qué cubren las habilidades',
+      insideL: [
+        '<b>Investigación</b>: distinguir formatos de ejecutable y motores, encontrar el texto y las fuentes tipográficas',
+        '<b>Inserción</b>: DLL proxy, reconstrucción de recursos, hooks en tiempo de ejecución, subtítulos de las cinemáticas',
+        '<b>Codificación y fuentes</b>: los caracteres del idioma de destino, añadir glifos, saltos de línea, textos más largos',
+        '<b>Traducción</b>: extracción → traducción en paralelo con LLM → fusión → unificación; cadenas que no se deben traducir',
+        '<b>Revisión bilingüe</b>: comparar original y traducción línea por línea, y los errores que puede detectar un script',
+        '<b>Pruebas</b>: ejecutar el juego en segundo plano, enviarle entradas, registrar y comprobar el texto que dibuja en pantalla',
+        '<b>Publicación y avisos de errores</b>: lista de comprobación previa, gestión de los avisos de errores, cómo evitar que se repitan',
+        '<b>Notas del idioma</b>: datos documentados sobre ortografía, formatos, términos de videojuegos y más',
+        '<b>Notas del idioma de origen</b>: qué vigilar cuando ese es el idioma desde el que se traduce'
+      ],
+      policy: 'Criterios de traducción',
+      policyP: 'Cada edición toma como referencia el idioma tal como lo escriben y lo leen de verdad quienes lo hablan.',
+      policyL: [
+        'Manda el uso real: las palabras que se emplean en juegos, plataformas, libros y comunidades de ese idioma.',
+        'Las guías de estilo de empresas (Microsoft, Netflix y otras) se recogen como el estilo interno de esas compañías, no como la cultura en sí. Cuando difieren del uso real, se indican ambos.',
+        'El género gramatical, las formas de cortesía y el tratamiento se usan como el idioma lo hace de forma natural. En los idiomas en que una frase cambia según el sexo del personaje jugador, se escribe una frase para cada uno. Reformular en un lenguaje neutro no es la opción por defecto.',
+        'Lo que no se pudo confirmar está marcado como no confirmado. Antes de publicar un parche, pide a un hablante nativo que lo lea.'
+      ],
+      use: 'Cómo usarlas',
+      useL: [
+        '<b>Claude Code</b>: coloca la carpeta de la habilidad del repositorio (por ejemplo <code>es-localization</code>) en <code>~/.claude/skills/</code> o en la carpeta <code>.claude/skills/</code> de un proyecto. Claude la carga con peticiones como «Traduce este juego al español».',
+        '<b>Apps de Claude (claude.ai, etc.)</b>: comprime la carpeta de la habilidad en un ZIP y súbela con la opción para subir habilidades.',
+        'También sirve como manual para leer sin más.'
+      ],
+      notes: 'Notas',
+      notesL: [
+        'Los casos citados proceden de trabajos de traducción al japonés. Las técnicas de motor se pueden trasladar, pero compruébalas siempre en el juego y la edición reales.',
+        'Al crear y distribuir parches, respeta el EULA y los derechos de autor de cada juego. No incluyas el programa ni los datos originales, y usa solo fuentes tipográficas cuya licencia permita redistribuirlas. Ten especial cuidado con los juegos con funciones en línea.',
+        'Los repositorios no contienen herramientas. Los nombres de scripts de los manuales son nombres de trabajo de los proyectos originales.'
+      ],
+      license: 'Licencia', licenseB: CC0 + ': se puede usar, modificar y redistribuir libremente.',
+      foot1: 'Proyecto no oficial de aficionados. Claude es un producto de Anthropic; esta página y estas habilidades no tienen relación con Anthropic.',
+      foot2: 'Los nombres de los juegos son marcas de sus respectivos titulares.'
+    },
+
+    'pt-BR': {
+      t: 'Habilidades de tradução de jogos — habilidades do Claude para criar patches de tradução de jogos de PC',
+      lang: 'Idioma',
+      h1: 'Habilidades de tradução de jogos',
+      lead: 'Habilidades do Claude (manuais de trabalho) para criar patches de tradução de jogos de PC. Elas reúnem as técnicas, as decisões e as armadilhas de traduzir para o japonês cerca de 100 jogos de PC em inglês, de títulos de DOS a engines mais novas como Unity e Unreal: investigação, inserção do texto, codificações e fontes, tradução, testes e publicação. Cada edição foi reescrita para o idioma de destino e traz notas com referências sobre esse idioma.',
+      pick: 'Escolha o idioma para o qual traduzir',
+      pickNote: 'Cada habilidade é uma pasta com um arquivo SKILL.md e arquivos de referência. Todas as edições também trazem notas para traduzir <i>a partir</i> desse idioma.',
+      srcEn: 'Do inglês', srcMany: 'Do japonês, chinês, coreano, alemão, francês e outros idiomas',
+      enEd: 'Edição em inglês', yours: 'Seu idioma',
+      inside: 'O que as habilidades cobrem',
+      insideL: [
+        '<b>Investigação</b>: identificar formatos de executável e engines, encontrar textos e fontes',
+        '<b>Inserção</b>: DLLs proxy, reconstrução de recursos, hooks em tempo de execução, legendas de vídeos',
+        '<b>Codificação e fontes</b>: os caracteres do idioma de destino, inclusão de glifos, quebra de linha, expansão do texto',
+        '<b>Tradução</b>: extração → tradução em paralelo com LLM → junção → padronização; strings que não devem ser traduzidas',
+        '<b>Revisão bilíngue</b>: comparar original e tradução linha a linha, e os erros que um script consegue achar',
+        '<b>Testes</b>: rodar o jogo em segundo plano, enviar comandos, registrar e conferir o texto que ele desenha na tela',
+        '<b>Publicação e relatos</b>: checklist antes do lançamento, tratamento de relatos de bugs, prevenção de reincidência',
+        '<b>Notas do idioma</b>: fatos com referências sobre ortografia, formatos, termos de jogos e mais',
+        '<b>Notas do idioma de origem</b>: o que observar quando esse é o idioma de onde se traduz'
+      ],
+      policy: 'Critérios de tradução',
+      policyP: 'Cada edição toma como referência o idioma do jeito que quem o fala de fato escreve e lê.',
+      policyL: [
+        'O uso real vem primeiro: as palavras usadas em jogos, plataformas, livros e comunidades desse idioma.',
+        'Guias de estilo de empresas (Microsoft, Netflix e outras) são registrados como o estilo interno dessas empresas, não como a cultura em si. Quando divergem do uso real, os dois aparecem.',
+        'Gênero gramatical, formas de tratamento e cortesia são usados como o idioma faz naturalmente. Nos idiomas em que uma fala muda conforme o gênero do personagem do jogador, há uma fala para cada um. Reescrever em linguagem neutra não é o padrão.',
+        'O que não pôde ser confirmado está marcado como não confirmado. Antes de publicar um patch, peça a um falante nativo que o leia.'
+      ],
+      use: 'Como usar',
+      useL: [
+        '<b>Claude Code</b>: coloque a pasta da habilidade do repositório (por exemplo <code>pt-localization</code>) em <code>~/.claude/skills/</code> ou na pasta <code>.claude/skills/</code> de um projeto. O Claude a carrega em pedidos como “Traduza este jogo para o português”.',
+        '<b>Apps do Claude (claude.ai etc.)</b>: compacte a pasta da habilidade em ZIP e adicione-a pela função de envio de habilidades.',
+        'Também serve como um manual comum para ler.'
+      ],
+      notes: 'Observações',
+      notesL: [
+        'Os casos citados vêm de trabalhos de tradução para o japonês. As técnicas de engine se aplicam, mas sempre confira no jogo e na edição reais.',
+        'Ao criar e distribuir patches, respeite o EULA e os direitos autorais de cada jogo. Não inclua o programa nem os dados originais e use apenas fontes cuja licença permita a redistribuição. Tome cuidado redobrado com jogos que têm recursos online.',
+        'Os repositórios não contêm ferramentas. Os nomes de scripts nos manuais são nomes de trabalho dos projetos originais.'
+      ],
+      license: 'Licença', licenseB: CC0 + ': uso, modificação e redistribuição livres.',
+      foot1: 'Projeto de fã não oficial. O Claude é um produto da Anthropic; esta página e estas habilidades não têm vínculo com a Anthropic.',
+      foot2: 'Os nomes dos jogos são marcas de seus respectivos titulares.'
+    },
+
+    'pt-PT': {
+      t: 'Competências de tradução de jogos — competências do Claude para criar patches de tradução de jogos de PC',
+      lang: 'Idioma',
+      h1: 'Competências de tradução de jogos',
+      lead: 'Competências do Claude (manuais de trabalho) para criar patches de tradução de jogos de PC. Reúnem as técnicas, as decisões e as armadilhas de traduzir para japonês cerca de 100 jogos de PC em inglês, desde títulos de DOS até motores mais recentes como Unity e Unreal: investigação, inserção do texto, codificações e tipos de letra, tradução, testes e publicação. Cada edição foi reescrita para a língua de chegada e inclui notas com referências sobre essa língua.',
+      pick: 'Escolha a língua para a qual quer traduzir',
+      pickNote: 'Cada competência é uma pasta com um ficheiro SKILL.md e ficheiros de referência. Todas as edições incluem também notas para traduzir <i>a partir</i> dessa língua.',
+      srcEn: 'Do inglês', srcMany: 'Do japonês, chinês, coreano, alemão, francês e outras línguas',
+      enEd: 'Edição em inglês', yours: 'A sua língua',
+      inside: 'O que as competências abrangem',
+      insideL: [
+        '<b>Investigação</b>: identificar formatos de executável e motores, encontrar textos e tipos de letra',
+        '<b>Inserção</b>: DLL proxy, reconstrução de recursos, hooks em tempo de execução, legendas de vídeos',
+        '<b>Codificação e tipos de letra</b>: os caracteres da língua de chegada, adição de glifos, quebra de linha, expansão do texto',
+        '<b>Tradução</b>: extração → tradução em paralelo com LLM → junção → uniformização; cadeias que não devem ser traduzidas',
+        '<b>Revisão bilingue</b>: comparar original e tradução linha a linha, e os erros que um script consegue detetar',
+        '<b>Testes</b>: executar o jogo em segundo plano, enviar-lhe comandos, registar e verificar o texto que desenha no ecrã',
+        '<b>Publicação e relatórios de erros</b>: lista de verificação antes do lançamento, tratamento de relatórios de erros, prevenção de reincidências',
+        '<b>Notas da língua</b>: factos com referências sobre ortografia, formatos, termos de jogos e mais',
+        '<b>Notas da língua de partida</b>: o que ter em atenção quando se traduz a partir dessa língua'
+      ],
+      policy: 'Critérios de tradução',
+      policyP: 'Cada edição toma como referência a língua tal como quem a fala realmente a escreve e lê.',
+      policyL: [
+        'O uso real vem primeiro: as palavras usadas em jogos, plataformas, livros e comunidades dessa língua.',
+        'Os guias de estilo de empresas (Microsoft, Netflix e outras) são registados como o estilo interno dessas empresas, não como a cultura em si. Quando divergem do uso real, indicam-se ambos.',
+        'O género gramatical, as formas de tratamento e de cortesia usam-se como a língua o faz naturalmente. Nas línguas em que uma fala muda consoante o género da personagem do jogador, escreve-se uma fala para cada um. Reescrever em linguagem neutra não é a opção predefinida.',
+        'O que não foi possível confirmar está assinalado como não confirmado. Antes de publicar um patch, peça a um falante nativo que o leia.'
+      ],
+      use: 'Como utilizar',
+      useL: [
+        '<b>Claude Code</b>: coloque a pasta da competência do repositório (por exemplo <code>pt-localization</code>) em <code>~/.claude/skills/</code> ou na pasta <code>.claude/skills/</code> de um projeto. O Claude carrega-a quando recebe pedidos como «Traduz este jogo para português».',
+        '<b>Aplicações do Claude (claude.ai, etc.)</b>: comprima a pasta da competência num ZIP e adicione-a através da função de carregamento de competências.',
+        'Também serve como um simples manual de leitura.'
+      ],
+      notes: 'Observações',
+      notesL: [
+        'Os casos citados vêm de trabalhos de tradução para japonês. As técnicas de motor aplicam-se, mas confirme-as sempre no jogo e na edição reais.',
+        'Ao criar e distribuir patches, respeite o EULA e os direitos de autor de cada jogo. Não inclua o programa nem os dados originais e utilize apenas tipos de letra cuja licença permita a redistribuição. Tenha especial cuidado com jogos que têm funcionalidades online.',
+        'Os repositórios não contêm ferramentas. Os nomes de scripts nos manuais são nomes de trabalho dos projetos originais.'
+      ],
+      license: 'Licença', licenseB: CC0 + ': utilização, modificação e redistribuição livres.',
+      foot1: 'Projeto de fãs não oficial. O Claude é um produto da Anthropic; esta página e estas competências não têm qualquer ligação à Anthropic.',
+      foot2: 'Os nomes dos jogos são marcas dos respetivos titulares.'
+    },
+
+    it: {
+      t: 'Skill per la traduzione di videogiochi — skill di Claude per creare patch di traduzione per giochi PC',
+      lang: 'Lingua',
+      h1: 'Skill per la traduzione di videogiochi',
+      lead: 'Skill di Claude (manuali di lavoro) per creare patch di traduzione per giochi PC. Raccolgono tecniche, scelte e trappole emerse traducendo in giapponese un centinaio di giochi PC in inglese, dai titoli DOS ai motori più recenti come Unity e Unreal: analisi, inserimento del testo, codifiche e font, traduzione, test e pubblicazione. Ogni edizione è riscritta per la lingua di arrivo e contiene note documentate su quella lingua.',
+      pick: 'Scegli la lingua in cui tradurre',
+      pickNote: 'Ogni skill è una cartella con un file SKILL.md e file di riferimento. Ogni edizione contiene anche note per tradurre <i>da</i> quella lingua.',
+      srcEn: 'Dall\'inglese', srcMany: 'Dal giapponese, cinese, coreano, tedesco, francese e altre lingue',
+      enEd: 'Edizione inglese', yours: 'La tua lingua',
+      inside: 'Cosa coprono le skill',
+      insideL: [
+        '<b>Analisi</b>: riconoscere formati degli eseguibili e motori, trovare testi e font',
+        '<b>Inserimento</b>: DLL proxy, ricostruzione delle risorse, hook a runtime, sottotitoli dei filmati',
+        '<b>Codifiche e font</b>: i caratteri della lingua di arrivo, aggiunta di glifi, ritorni a capo, testi più lunghi',
+        '<b>Traduzione</b>: estrazione → traduzione in parallelo con LLM → unione → uniformazione; stringhe da non tradurre',
+        '<b>Revisione bilingue</b>: confronto riga per riga tra originale e traduzione, ed errori che uno script può individuare',
+        '<b>Test</b>: far girare il gioco in background, inviargli input, registrare e controllare il testo che disegna a schermo',
+        '<b>Pubblicazione e segnalazioni</b>: checklist prima del rilascio, gestione delle segnalazioni di bug, come evitare che si ripetano',
+        '<b>Note sulla lingua</b>: fatti documentati su ortografia, formati, termini dei videogiochi e altro',
+        '<b>Note sulla lingua di partenza</b>: a cosa fare attenzione quando si traduce da quella lingua'
+      ],
+      policy: 'Criteri di traduzione',
+      policyP: 'Ogni edizione prende come riferimento la lingua così come chi la parla la scrive e la legge davvero.',
+      policyL: [
+        'Conta l\'uso reale: le parole usate nei giochi, nelle piattaforme, nei libri e nelle community di quella lingua.',
+        'Le guide di stile aziendali (Microsoft, Netflix e altre) sono riportate come stile interno di quelle aziende, non come la cultura in sé. Quando si discostano dall\'uso reale, sono indicati entrambi.',
+        'Genere grammaticale, forme di cortesia e allocutivi si usano come la lingua fa naturalmente. Nelle lingue in cui una battuta cambia in base al sesso del personaggio giocante, si scrive una battuta per ciascuno. La riformulazione neutra non è la scelta predefinita.',
+        'Ciò che non è stato possibile verificare è segnato come non confermato. Prima di pubblicare una patch, falla leggere a un madrelingua.'
+      ],
+      use: 'Come si usano',
+      useL: [
+        '<b>Claude Code</b>: metti la cartella della skill presa dal repository (per esempio <code>it-localization</code>) in <code>~/.claude/skills/</code> o nella cartella <code>.claude/skills/</code> di un progetto. Claude la carica con richieste come «Traduci questo gioco in italiano».',
+        '<b>App di Claude (claude.ai ecc.)</b>: comprimi la cartella della skill in uno ZIP e aggiungila con la funzione di caricamento delle skill.',
+        'Funziona anche come semplice manuale da leggere.'
+      ],
+      notes: 'Note',
+      notesL: [
+        'I casi citati vengono da lavori di traduzione in giapponese. Le tecniche sui motori si possono riutilizzare, ma verificale sempre sul gioco e sull\'edizione reali.',
+        'Quando crei e distribuisci patch, rispetta l\'EULA e il diritto d\'autore di ogni gioco. Non includere il programma né i dati originali e usa solo font la cui licenza ne consenta la ridistribuzione. Fai particolare attenzione ai giochi con funzioni online.',
+        'I repository non contengono strumenti. I nomi degli script nei manuali sono nomi di lavoro dei progetti originali.'
+      ],
+      license: 'Licenza', licenseB: CC0 + ': libero uso, modifica e ridistribuzione.',
+      foot1: 'Progetto amatoriale non ufficiale. Claude è un prodotto di Anthropic; questa pagina e queste skill non sono affiliate ad Anthropic.',
+      foot2: 'I nomi dei giochi sono marchi dei rispettivi proprietari.'
+    },
+
+    ru: {
+      t: 'Навыки для перевода игр — навыки Claude для создания патчей-переводов ПК-игр',
+      lang: 'Язык',
+      h1: 'Навыки для перевода игр',
+      lead: 'Навыки Claude (рабочие руководства) для создания патчей-переводов ПК-игр. В них собраны приёмы, решения и подводные камни, накопленные при переводе на японский около 100 англоязычных ПК-игр — от DOS-игр до современных движков вроде Unity и Unreal: исследование, внедрение текста, кодировки и шрифты, перевод, тестирование и выпуск. Каждое издание переписано под свой целевой язык и содержит заметки об этом языке со ссылками на источники.',
+      pick: 'Выберите язык, на который переводите',
+      pickNote: 'Каждый навык — это папка с файлом SKILL.md и справочными файлами. В каждом издании есть и заметки о переводе <i>с</i> этого языка.',
+      srcEn: 'С английского', srcMany: 'С японского, китайского, корейского, немецкого, французского и других языков',
+      enEd: 'Английское издание', yours: 'Ваш язык',
+      inside: 'Что входит в навыки',
+      insideL: [
+        '<b>Исследование</b>: как распознать формат исполняемого файла и движок, где найти текст и шрифты',
+        '<b>Внедрение</b>: прокси-DLL, пересборка ресурсов, перехват функций во время работы, субтитры к видеороликам',
+        '<b>Кодировки и шрифты</b>: символы целевого языка, добавление глифов, перенос строк, удлинение текста',
+        '<b>Перевод</b>: извлечение → параллельный перевод с помощью LLM → слияние → унификация; строки, которые нельзя переводить',
+        '<b>Сверка</b>: построчное сравнение оригинала и перевода и ошибки, которые находит скрипт',
+        '<b>Тестирование</b>: запуск игры в фоне, отправка ввода, запись и проверка текста, который игра выводит на экран',
+        '<b>Выпуск и сообщения об ошибках</b>: проверочный список перед выпуском, работа с сообщениями об ошибках, предотвращение повторов',
+        '<b>Заметки о языке</b>: факты с источниками об орфографии, форматах, игровой терминологии и прочем',
+        '<b>Заметки об исходном языке</b>: на что обращать внимание, когда переводят с этого языка'
+      ],
+      policy: 'Принципы перевода',
+      policyP: 'Каждое издание ориентируется на язык таким, каким его на самом деле пишут и читают его носители.',
+      policyL: [
+        'Главное — живое употребление: слова, которые используются в играх, на платформах, в книгах и сообществах на этом языке.',
+        'Корпоративные руководства по стилю (Microsoft, Netflix и другие) приводятся как внутренние правила этих компаний, а не как сама культура. Где они расходятся с живым употреблением, указано и то и другое.',
+        'Грамматический род, формы вежливости и обращения используются так, как это естественно для языка. В языках, где реплика меняется в зависимости от пола персонажа игрока, для каждого пишется своя реплика. Нейтральные переформулировки по умолчанию не используются.',
+        'То, что не удалось подтвердить, помечено как неподтверждённое. Перед выпуском патча дайте его прочитать носителю языка.'
+      ],
+      use: 'Как пользоваться',
+      useL: [
+        '<b>Claude Code</b>: положите папку навыка из репозитория (например, <code>ru-localization</code>) в <code>~/.claude/skills/</code> или в папку <code>.claude/skills/</code> проекта. Claude загружает её по запросам вроде «Переведи эту игру на русский».',
+        '<b>Приложения Claude (claude.ai и др.)</b>: упакуйте папку навыка в ZIP и добавьте через функцию загрузки навыков.',
+        'Его можно читать и как обычное руководство.'
+      ],
+      notes: 'Примечания',
+      notesL: [
+        'Приведённые случаи взяты из работы над японскими переводами. Приёмы, связанные с движками, переносятся, но всегда проверяйте их на конкретной игре и её версии.',
+        'Создавая и распространяя патчи, соблюдайте лицензионное соглашение (EULA) и авторские права каждой игры. Не включайте оригинальную программу и данные и используйте только шрифты, лицензия которых разрешает распространение. Будьте особенно осторожны с играми, у которых есть сетевые функции.',
+        'В репозиториях нет инструментов. Названия скриптов в руководствах — рабочие названия из исходных проектов.'
+      ],
+      license: 'Лицензия', licenseB: CC0 + ': можно свободно использовать, изменять и распространять.',
+      foot1: 'Неофициальный фанатский проект. Claude — продукт Anthropic; эта страница и навыки не связаны с Anthropic.',
+      foot2: 'Названия игр — товарные знаки их правообладателей.'
+    },
+
+    pl: {
+      t: 'Umiejętności do tłumaczenia gier — umiejętności Claude do tworzenia łatek z tłumaczeniem gier na PC',
+      lang: 'Język',
+      h1: 'Umiejętności do tłumaczenia gier',
+      lead: 'Umiejętności Claude (podręczniki robocze) do tworzenia łatek z tłumaczeniem gier na PC. Zebrano w nich techniki, decyzje i pułapki z tłumaczenia na japoński około 100 anglojęzycznych gier na PC — od tytułów na DOS-a po nowsze silniki, takie jak Unity i Unreal: analizę, podmianę tekstu, kodowania i czcionki, tłumaczenie, testy i wydanie. Każde wydanie napisano od nowa pod język docelowy; zawiera ono też notatki o tym języku z podanymi źródłami.',
+      pick: 'Wybierz język, na który chcesz tłumaczyć',
+      pickNote: 'Każda umiejętność to folder z plikiem SKILL.md i plikami referencyjnymi. Każde wydanie zawiera też notatki o tłumaczeniu <i>z</i> tego języka.',
+      srcEn: 'Z angielskiego', srcMany: 'Z japońskiego, chińskiego, koreańskiego, niemieckiego, francuskiego i innych języków',
+      enEd: 'Wydanie angielskie', yours: 'Twój język',
+      inside: 'Co obejmują umiejętności',
+      insideL: [
+        '<b>Analiza</b>: rozpoznawanie formatów plików wykonywalnych i silników, szukanie tekstu i czcionek',
+        '<b>Podmiana</b>: proxy DLL, przebudowa zasobów, hooki w czasie działania, napisy do filmów',
+        '<b>Kodowanie i czcionki</b>: znaki języka docelowego, dodawanie glifów, łamanie wierszy, dłuższe teksty',
+        '<b>Tłumaczenie</b>: wyodrębnienie → równoległe tłumaczenie przez LLM → scalenie → ujednolicenie; ciągi znaków, których nie wolno tłumaczyć',
+        '<b>Weryfikacja dwujęzyczna</b>: porównywanie oryginału z tłumaczeniem wiersz po wierszu i błędy, które wyłapie skrypt',
+        '<b>Testy</b>: uruchamianie gry w tle, wysyłanie jej danych wejściowych, zapisywanie i sprawdzanie tekstu, który rysuje na ekranie',
+        '<b>Wydanie i zgłoszenia</b>: lista kontrolna przed wydaniem, obsługa zgłoszeń błędów, zapobieganie ich powtarzaniu',
+        '<b>Notatki o języku</b>: fakty ze źródłami o pisowni, formatach, terminologii gier i nie tylko',
+        '<b>Notatki o języku źródłowym</b>: na co uważać, gdy tłumaczy się z tego języka'
+      ],
+      policy: 'Zasady tłumaczenia',
+      policyP: 'Każde wydanie przyjmuje za wzór język w takiej postaci, w jakiej naprawdę piszą nim i czytają go jego użytkownicy.',
+      policyL: [
+        'Liczy się rzeczywisty uzus: słowa używane w grach, na platformach, w książkach i społecznościach w tym języku.',
+        'Firmowe przewodniki stylu (Microsoft, Netflix i inne) są odnotowane jako wewnętrzne zasady tych firm, a nie jako sama kultura. Tam, gdzie różnią się od rzeczywistego użycia, podano oba warianty.',
+        'Rodzaj gramatyczny, formy grzecznościowe i formy zwracania się stosuje się tak, jak robi to naturalnie dany język. W językach, w których kwestia zmienia się zależnie od płci postaci gracza, dla każdej płci pisze się osobną kwestię. Neutralne przeformułowania nie są ustawieniem domyślnym.',
+        'To, czego nie udało się potwierdzić, oznaczono jako niepotwierdzone. Przed wydaniem łatki daj ją do przeczytania rodzimemu użytkownikowi języka.'
+      ],
+      use: 'Jak używać',
+      useL: [
+        '<b>Claude Code</b>: umieść folder umiejętności z repozytorium (na przykład <code>pl-localization</code>) w <code>~/.claude/skills/</code> lub w folderze <code>.claude/skills/</code> projektu. Claude wczytuje go przy prośbach w rodzaju „Przetłumacz tę grę na polski”.',
+        '<b>Aplikacje Claude (claude.ai itp.)</b>: spakuj folder umiejętności do pliku ZIP i dodaj go funkcją przesyłania umiejętności.',
+        'Można ją też czytać jak zwykły podręcznik.'
+      ],
+      notes: 'Uwagi',
+      notesL: [
+        'Przytoczone przypadki pochodzą z prac nad japońskimi tłumaczeniami. Techniki dotyczące silników da się przenieść, ale zawsze sprawdzaj je na konkretnej grze i jej wersji.',
+        'Tworząc i rozpowszechniając łatki, przestrzegaj umowy licencyjnej (EULA) i praw autorskich każdej gry. Nie dołączaj oryginalnego programu ani danych i używaj wyłącznie czcionek, których licencja pozwala na rozpowszechnianie. Szczególnie uważaj na gry z funkcjami online.',
+        'Repozytoria nie zawierają narzędzi. Nazwy skryptów w podręcznikach to robocze nazwy z pierwotnych projektów.'
+      ],
+      license: 'Licencja', licenseB: CC0 + ': można swobodnie używać, zmieniać i rozpowszechniać.',
+      foot1: 'Nieoficjalny projekt fanowski. Claude to produkt firmy Anthropic; ta strona i umiejętności nie są powiązane z Anthropic.',
+      foot2: 'Nazwy gier są znakami towarowymi ich właścicieli.'
+    },
+
+    tr: {
+      t: 'Oyun Çevirisi Becerileri — PC oyunlarına çeviri yaması hazırlamak için Claude becerileri',
+      lang: 'Dil',
+      h1: 'Oyun Çevirisi Becerileri',
+      lead: 'PC oyunlarına çeviri yaması hazırlamak için Claude becerileri (çalışma kılavuzları). DOS oyunlarından Unity ve Unreal gibi yeni motorlara kadar yaklaşık 100 İngilizce PC oyununu Japoncaya çevirirken edinilen teknikleri, kararları ve tuzakları bir araya getirir: inceleme, metin yerleştirme, karakter kodlamaları ve yazı tipleri, çeviri, test ve yayın. Her sürüm kendi hedef dili için yeniden yazılmıştır ve o dile dair kaynaklı notlar içerir.',
+      pick: 'Çevireceğiniz dili seçin',
+      pickNote: 'Her beceri, bir SKILL.md dosyası ile başvuru dosyalarından oluşan bir klasördür. Her sürümde, o dilden çeviri yaparken işe yarayacak notlar da bulunur.',
+      srcEn: 'İngilizceden', srcMany: 'Japonca, Çince, Korece, Almanca, Fransızca ve diğer dillerden',
+      enEd: 'İngilizce sürüm', yours: 'Sizin diliniz',
+      inside: 'Becerilerin kapsamı',
+      insideL: [
+        '<b>İnceleme</b>: çalıştırılabilir dosya biçimlerini ve motorları ayırt etmek, metinleri ve yazı tiplerini bulmak',
+        '<b>Yerleştirme</b>: proxy DLL\'ler, kaynakların yeniden oluşturulması, çalışma anında kancalar (hook), video altyazıları',
+        '<b>Kodlama ve yazı tipleri</b>: hedef dilin karakterleri, glif ekleme, satır kaydırma, metnin uzaması',
+        '<b>Çeviri</b>: ayıklama → LLM ile paralel çeviri → birleştirme → yazımın tek tipe getirilmesi; çevrilmemesi gereken dizeler',
+        '<b>İki dilli kontrol</b>: kaynak metinle çeviriyi satır satır karşılaştırmak ve bir betiğin yakalayabileceği hatalar',
+        '<b>Test</b>: oyunu arka planda çalıştırmak, girdi göndermek, ekrana çizilen metni kaydedip kontrol etmek',
+        '<b>Yayın ve hata bildirimleri</b>: yayın öncesi kontrol listesi, hata bildirimlerinin ele alınması, tekrarının önlenmesi',
+        '<b>Dil notları</b>: o dilin yazımı, biçimleri, oyun terimleri ve daha fazlası hakkında kaynaklı bilgiler',
+        '<b>Kaynak dil notları</b>: o dilden çeviri yaparken dikkat edilecek noktalar'
+      ],
+      policy: 'Çeviri ilkeleri',
+      policyP: 'Her sürüm, dili onu konuşanların gerçekte yazdığı ve okuduğu biçimiyle esas alır.',
+      policyL: [
+        'Önce gerçek kullanım gelir: o dildeki oyunlarda, platformlarda, kitaplarda ve topluluklarda gerçekten kullanılan sözcükler.',
+        'Şirketlerin stil kılavuzları (Microsoft, Netflix ve diğerleri) bu şirketlerin kendi kuralları olarak kaydedilir, kültürün kendisi olarak değil. Gerçek kullanımdan ayrıldıkları yerde ikisi de verilir.',
+        'Dil bilgisel cinsiyet, saygı biçimleri ve hitap şekilleri, dilin doğal olarak kullandığı gibi kullanılır. Bir repliğin oyuncu karakterinin cinsiyetine göre değiştiği dillerde her biri için ayrı replik yazılır. Nötr ifadelere dönüştürmek varsayılan değildir.',
+        'Doğrulanamayan bilgiler “doğrulanmadı” olarak işaretlenmiştir. Bir yamayı yayımlamadan önce anadili o dil olan birine okutmanızı öneririz.'
+      ],
+      use: 'Nasıl kullanılır',
+      useL: [
+        '<b>Claude Code</b>: depodaki beceri klasörünü (örneğin <code>tr-localization</code>) <code>~/.claude/skills/</code> klasörüne ya da bir projenin <code>.claude/skills/</code> klasörüne koyun. Claude, “Bu oyunu Türkçeye çevir” gibi isteklerde onu yükler.',
+        '<b>Claude uygulamaları (claude.ai vb.)</b>: beceri klasörünü ZIP olarak sıkıştırıp beceri yükleme özelliğiyle ekleyin.',
+        'İnsanların okuyacağı bir kılavuz olarak da kullanılabilir.'
+      ],
+      notes: 'Notlar',
+      notesL: [
+        'Kılavuzlarda geçen örnekler Japonca çeviri çalışmalarından alınmıştır. Motorlara ilişkin teknikler aynen işe yarar, ancak her zaman gerçek oyun ve sürüm üzerinde doğrulayın.',
+        'Yama hazırlarken ve dağıtırken her oyunun son kullanıcı lisans sözleşmesine (EULA) ve telif haklarına uyun. Orijinal programı veya verileri dağıtmayın; yalnızca lisansı yeniden dağıtıma izin veren yazı tiplerini kullanın. Çevrim içi özellikleri olan oyunlarda özellikle dikkatli olun.',
+        'Depolarda araç bulunmaz. Kılavuzlardaki betik adları, asıl projelerdeki çalışma adlarıdır.'
+      ],
+      license: 'Lisans', licenseB: CC0 + ': serbestçe kullanılabilir, değiştirilebilir ve yeniden dağıtılabilir.',
+      foot1: 'Resmî olmayan bir hayran projesidir. Claude, Anthropic\'in bir ürünüdür; bu sayfa ve beceriler Anthropic ile bağlantılı değildir.',
+      foot2: 'Oyun adları, ilgili sahiplerinin ticari markalarıdır.'
+    }
+  };
+
+  /* 日本語はページの中の文から取る */
+  var nodes = document.querySelectorAll('[data-i]');
+  Array.prototype.forEach.call(nodes, function (e) { T.ja[e.getAttribute('data-i')] = e.innerHTML; });
+
+  var CODES = UI.map(function (u) { return u[0]; });
+
+  /* システムの言語から表示言語を決める */
+  function pick(tag) {
+    tag = String(tag || '').toLowerCase();
+    var p = tag.split(/[-_]/);
+    if (p[0] === 'zh') return /hant|-tw|-hk|-mo/.test(tag) ? 'zh-Hant' : 'zh-Hans';
+    if (p[0] === 'pt') return /^pt[-_](pt|ao|mz|cv|gw|st|tl)\b/.test(tag) ? 'pt-PT' : 'pt-BR';
+    for (var i = 0; i < CODES.length; i++) if (CODES[i].toLowerCase() === p[0]) return CODES[i];
+    return null;
+  }
+  function detect() {
+    var q = (location.search.match(/[?&]lang=([^&]+)/) || [])[1];
+    if (q && pick(decodeURIComponent(q))) return pick(decodeURIComponent(q));
+    try { var s = localStorage.getItem('gls-lang'); if (s && T[s]) return s; } catch (e) {}
+    var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
+    for (var i = 0; i < list.length; i++) { var c = pick(list[i]); if (c) return c; }
+    return 'en';
+  }
+
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function base(c) { return c.indexOf('pt') === 0 ? 'pt' : c; }
+
+  var sel = document.getElementById('lang');
+  UI.forEach(function (u) {
+    var o = document.createElement('option');
+    o.value = u[0]; o.textContent = u[1]; o.lang = u[0];
+    sel.appendChild(o);
+  });
+
+  function render(c) {
+    var d = T[c];
+    document.documentElement.lang = c;
+    document.title = d.t;
+    sel.value = c;
+    Array.prototype.forEach.call(nodes, function (e) {
+      var k = e.getAttribute('data-i'), v = d[k];
+      if (v == null) return;
+      e.innerHTML = Array.isArray(v) ? v.map(function (x) { return '<li>' + x + '</li>'; }).join('') : v;
+    });
+    var names = null;
+    try { names = new Intl.DisplayNames([c], { type: 'language' }); } catch (e) {}
+    var h = '';
+    SKILLS.forEach(function (s) {
+      var mine = base(c) === s.code;
+      var dn = '';
+      if (names) { try { dn = names.of(s.code); } catch (e) {} }
+      h += '<li class="' + (mine ? 'mine' : '') + '"><div class="body">';
+      if (mine) h += '<span class="state ready">' + esc(d.yours) + '</span>';
+      h += '<span class="native" lang="' + s.code + '"><a href="' + GH + s.repo + '">' + esc(s.native) + '</a></span>';
+      if (dn && dn.toLowerCase() !== s.native.toLowerCase()) h += '<span class="orig">' + esc(dn) + '</span>';
+      h += '<span class="chips">' + s.vars.map(function (v) { return '<span>' + v + '</span>'; }).join('') + '</span>';
+      h += '<span class="desc">' + esc(s.src === 'many' ? d.srcMany : d.srcEn) + '</span>';
+      h += '<span class="more"><a href="' + GH + s.repo + '">GitHub</a>';
+      if (s.enEd) h += '<a href="' + GH + s.repo + '/tree/main/en">' + esc(d.enEd) + '</a>';
+      h += '</span></div></li>';
+    });
+    document.getElementById('skills').innerHTML = h;
+  }
+
+  sel.addEventListener('change', function () {
+    var c = sel.value;
+    try { localStorage.setItem('gls-lang', c); } catch (e) {}
+    if (history.replaceState) history.replaceState(null, '', location.pathname + '?lang=' + encodeURIComponent(c));
+    render(c);
+  });
+
+  render(detect());
+})();
+</script>
+</body>
+</html>

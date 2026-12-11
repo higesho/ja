@@ -128,7 +128,9 @@
     { name: 'Darkest Hour', base: G + 'darkesthour-ja/', repo: 'darkesthour-ja' },
     { name: 'ケイブス・オブ・クアド', base: G + 'qud-ja/', repo: 'qud-ja' },
     { name: 'FroxComposband HD 単体版', base: G + 'frox-hd2d-solo/', repo: 'frox-hd2d-solo' },
-    { name: '変愚蛮怒HD 単体版', base: G + 'hengband-hd2d-solo/', repo: 'hengband-hd2d-solo' }
+    { name: '変愚蛮怒HD 単体版', base: G + 'hengband-hd2d-solo/', repo: 'hengband-hd2d-solo' },
+    /* tool: true は作品ではない道具のページ（帯では「ツール」の欄に並べる） */
+    { name: 'ゲーム翻訳スキル', base: TOP + 'skills/', repo: 'jp-localization-skill', tool: true }
   ];
 
   /* 右ペイン「見かけた日本語化タイトル」（ほかの人の日本語化）のリンク集（どのページでも同じものを出す）
@@ -208,7 +210,10 @@
     h += '<nav class="jpn-nav jpn-others"><span class="jpn-label">シリーズ</span>';
     SERIES.forEach(function (s) { h += a(s.base, s.name, 'jpn-other'); });
     h += '<span class="jpn-label">単体</span>';
-    SINGLES.forEach(function (x) { if (!best.x || best.x !== x) h += a(x.base, x.name, 'jpn-other'); });
+    SINGLES.forEach(function (x) { if (!x.tool && (!best.x || best.x !== x)) h += a(x.base, x.name, 'jpn-other'); });
+    var tools = '';
+    SINGLES.forEach(function (x) { if (x.tool && (!best.x || best.x !== x)) tools += a(x.base, x.name, 'jpn-other'); });
+    if (tools) h += '<span class="jpn-label">ツール</span>' + tools;
     h += '</nav>';
   }
 
