@@ -44,6 +44,7 @@
 
 <h2 data-i="pick">訳す先の言語を選ぶ</h2>
 <p class="lead-note" data-i="pickNote">スキルはどれも、SKILL.md と参考ファイルからなるフォルダーです。各言語版には、その言語を<i>元の言語</i>として訳すときのメモも入っています。</p>
+<p class="note" data-i="all">すべての言語をまとめ、13 言語のどれからどれへでも訳せる統合版もあります（例：日本語 → ドイツ語）：<a href="https://github.com/higesho/game-localization-skill">game-localization-skill</a></p>
 <ul class="titles skills" id="skills"></ul>
 <noscript><ul>
   <li><a href="https://github.com/higesho/jp-localization-skill">日本語 (jp-localization-skill)</a> — <a href="https://github.com/higesho/jp-localization-skill/tree/main/en">English edition</a></li>
@@ -112,6 +113,7 @@
 (function () {
   var GH = 'https://github.com/higesho/';
   var CC0 = '<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>';
+  var GLS = '<a href="https://github.com/higesho/game-localization-skill">game-localization-skill</a>';
 
   /* 訳す先の言語ごとのスキル（表示順） */
   var SKILLS = [
@@ -148,6 +150,7 @@
       h1: 'Game Localization Skills',
       lead: 'Claude skills (working manuals) for building translation patches for PC games. They collect the techniques, decisions and pitfalls from translating about 100 English PC games into Japanese, from DOS titles to newer engines such as Unity and Unreal: investigation, text injection, encodings and fonts, translation, testing and release. Each edition is rewritten for its target language and includes sourced notes on that language.',
       pick: 'Choose the language to translate into',
+      all: 'There is also a combined edition that covers all 13 languages and translates from any of them into any other (for example Japanese → German): ' + GLS,
       pickNote: 'Each skill is a folder with a SKILL.md file and reference files. Every edition also contains notes for translating <i>from</i> that language.',
       srcEn: 'From English', srcMany: 'From Japanese, Chinese, Korean, German, French and other languages',
       enEd: 'English edition', yours: 'Your language',
@@ -194,6 +197,7 @@
       h1: '游戏翻译技能',
       lead: '这是用于制作 PC 游戏翻译补丁的 Claude 技能（工作手册）。内容来自把约 100 款英文 PC 游戏翻译成日文的经验，涵盖从 DOS 时代的作品到 Unity、Unreal 等较新引擎的调查、文本替换、编码与字体、翻译、测试和发布的做法、判断与常见陷阱，并按目标语言分别改写。每个语言版还收录了附带出处的该语言资料。',
       pick: '选择要翻译成的语言',
+      all: '另有整合版，涵盖全部 13 种语言，可在其中任意两种语言之间翻译（例如日文 → 德文）：' + GLS,
       pickNote: '每个技能都是一个包含 SKILL.md 和参考文件的文件夹。各语言版还附有以该语言为<i>原文</i>进行翻译时的注意事项。',
       srcEn: '从英文', srcMany: '从日文、中文、韩文、德文、法文等',
       enEd: '英文版', yours: '你的语言',
@@ -240,6 +244,7 @@
       h1: '遊戲翻譯技能',
       lead: '這是用來製作 PC 遊戲翻譯補丁的 Claude 技能（工作手冊）。內容來自將約 100 款英文 PC 遊戲翻成日文的經驗，涵蓋從 DOS 時代的作品到 Unity、Unreal 等較新引擎的調查、文字替換、編碼與字型、翻譯、測試與發布的做法、判斷和常見陷阱，並依目標語言分別改寫。每個語言版也收錄了附出處的該語言資料。',
       pick: '選擇要翻譯成的語言',
+      all: '另有整合版，涵蓋全部 13 種語言，可在其中任意兩種語言之間翻譯（例如日文 → 德文）：' + GLS,
       pickNote: '每個技能都是一個包含 SKILL.md 與參考檔案的資料夾。各語言版也附有以該語言為<i>原文</i>進行翻譯時的注意事項。',
       srcEn: '從英文', srcMany: '從日文、中文、韓文、德文、法文等',
       enEd: '英文版', yours: '你的語言',
@@ -286,6 +291,7 @@
       h1: '게임 번역 스킬',
       lead: 'PC 게임 번역 패치를 만들기 위한 Claude 스킬(작업 매뉴얼)입니다. DOS 시절 게임부터 Unity·Unreal 같은 최신 엔진까지, 영어 PC 게임 약 100편을 일본어로 번역하며 쌓은 기법과 판단, 함정을 조사·텍스트 삽입·인코딩과 폰트·번역·테스트·배포 순서로 정리하고, 번역할 언어별로 다시 썼습니다. 각 언어판에는 그 언어에 대해 출처와 함께 조사한 내용도 들어 있습니다.',
       pick: '번역할 언어를 고르세요',
+      all: '13개 언어를 모두 담아 어느 언어에서 어느 언어로든 번역할 수 있는 통합판도 있습니다(예: 일본어 → 독일어): ' + GLS,
       pickNote: '각 스킬은 SKILL.md와 참고 파일로 이루어진 폴더입니다. 모든 언어판에는 그 언어를 <i>원문</i>으로 삼아 번역할 때의 메모도 들어 있습니다.',
       srcEn: '영어에서', srcMany: '일본어·중국어·한국어·독일어·프랑스어 등에서',
       enEd: '영어판', yours: '내 언어',
@@ -332,6 +338,7 @@
       h1: 'Skills für die Spiellokalisierung',
       lead: 'Claude-Skills (Arbeitshandbücher) für die Erstellung von Übersetzungspatches für PC-Spiele. Sie bündeln Techniken, Entscheidungen und Stolperfallen aus der Übersetzung von rund 100 englischen PC-Spielen ins Japanische – von DOS-Titeln bis zu neueren Engines wie Unity und Unreal: Analyse, Texteinbindung, Zeichenkodierungen und Schriften, Übersetzung, Tests und Veröffentlichung. Jede Ausgabe ist für ihre Zielsprache neu geschrieben und enthält belegte Notizen zu dieser Sprache.',
       pick: 'Wähle die Sprache, in die du übersetzen willst',
+      all: 'Außerdem gibt es eine Gesamtausgabe für alle 13 Sprachen, die zwischen zwei beliebigen davon übersetzt (zum Beispiel Japanisch → Deutsch): ' + GLS,
       pickNote: 'Jeder Skill ist ein Ordner mit einer SKILL.md und Referenzdateien. Jede Ausgabe enthält außerdem Hinweise für Übersetzungen <i>aus</i> dieser Sprache.',
       srcEn: 'Aus dem Englischen', srcMany: 'Aus dem Japanischen, Chinesischen, Koreanischen, Deutschen, Französischen und weiteren Sprachen',
       enEd: 'Englische Ausgabe', yours: 'Deine Sprache',
@@ -378,6 +385,7 @@
       h1: 'Compétences de traduction de jeux',
       lead: 'Des compétences Claude (manuels de travail) pour créer des patchs de traduction de jeux PC. Elles rassemblent les techniques, les choix et les pièges tirés de la traduction en japonais d\'une centaine de jeux PC anglophones, des titres DOS aux moteurs plus récents comme Unity et Unreal : analyse, injection du texte, encodages et polices, traduction, tests et publication. Chaque édition est réécrite pour sa langue cible et comprend des notes sourcées sur cette langue.',
       pick: 'Choisissez la langue vers laquelle traduire',
+      all: 'Il existe aussi une édition combinée qui couvre les 13 langues et permet de traduire de n\'importe laquelle vers n\'importe quelle autre (par exemple japonais → allemand)\u00a0: ' + GLS,
       pickNote: 'Chaque compétence est un dossier contenant un fichier SKILL.md et des fichiers de référence. Chaque édition contient aussi des notes pour traduire <i>depuis</i> cette langue.',
       srcEn: 'Depuis l\'anglais', srcMany: 'Depuis le japonais, le chinois, le coréen, l\'allemand, le français et d\'autres langues',
       enEd: 'Édition anglaise', yours: 'Votre langue',
@@ -424,6 +432,7 @@
       h1: 'Habilidades de traducción de juegos',
       lead: 'Habilidades de Claude (manuales de trabajo) para crear parches de traducción de juegos de PC. Reúnen las técnicas, decisiones y trampas de traducir al japonés unos 100 juegos de PC en inglés, desde títulos de DOS hasta motores más recientes como Unity y Unreal: investigación, inserción del texto, codificaciones y fuentes tipográficas, traducción, pruebas y publicación. Cada edición está reescrita para su idioma de destino e incluye notas documentadas sobre ese idioma.',
       pick: 'Elige el idioma al que quieres traducir',
+      all: 'También hay una edición combinada que abarca los 13 idiomas y permite traducir entre cualquiera de ellos (por ejemplo, japonés → alemán): ' + GLS,
       pickNote: 'Cada habilidad es una carpeta con un archivo SKILL.md y archivos de referencia. Todas las ediciones incluyen además notas para traducir <i>desde</i> ese idioma.',
       srcEn: 'Desde el inglés', srcMany: 'Desde el japonés, el chino, el coreano, el alemán, el francés y otros idiomas',
       enEd: 'Edición en inglés', yours: 'Tu idioma',
@@ -470,6 +479,7 @@
       h1: 'Habilidades de tradução de jogos',
       lead: 'Habilidades do Claude (manuais de trabalho) para criar patches de tradução de jogos de PC. Elas reúnem as técnicas, as decisões e as armadilhas de traduzir para o japonês cerca de 100 jogos de PC em inglês, de títulos de DOS a engines mais novas como Unity e Unreal: investigação, inserção do texto, codificações e fontes, tradução, testes e publicação. Cada edição foi reescrita para o idioma de destino e traz notas com referências sobre esse idioma.',
       pick: 'Escolha o idioma para o qual traduzir',
+      all: 'Também há uma edição combinada que abrange os 13 idiomas e traduz de qualquer um deles para qualquer outro (por exemplo, japonês → alemão): ' + GLS,
       pickNote: 'Cada habilidade é uma pasta com um arquivo SKILL.md e arquivos de referência. Todas as edições também trazem notas para traduzir <i>a partir</i> desse idioma.',
       srcEn: 'Do inglês', srcMany: 'Do japonês, chinês, coreano, alemão, francês e outros idiomas',
       enEd: 'Edição em inglês', yours: 'Seu idioma',
@@ -516,6 +526,7 @@
       h1: 'Competências de tradução de jogos',
       lead: 'Competências do Claude (manuais de trabalho) para criar patches de tradução de jogos de PC. Reúnem as técnicas, as decisões e as armadilhas de traduzir para japonês cerca de 100 jogos de PC em inglês, desde títulos de DOS até motores mais recentes como Unity e Unreal: investigação, inserção do texto, codificações e tipos de letra, tradução, testes e publicação. Cada edição foi reescrita para a língua de chegada e inclui notas com referências sobre essa língua.',
       pick: 'Escolha a língua para a qual quer traduzir',
+      all: 'Existe também uma edição combinada que abrange as 13 línguas e traduz de qualquer uma delas para qualquer outra (por exemplo, japonês → alemão): ' + GLS,
       pickNote: 'Cada competência é uma pasta com um ficheiro SKILL.md e ficheiros de referência. Todas as edições incluem também notas para traduzir <i>a partir</i> dessa língua.',
       srcEn: 'Do inglês', srcMany: 'Do japonês, chinês, coreano, alemão, francês e outras línguas',
       enEd: 'Edição em inglês', yours: 'A sua língua',
@@ -562,6 +573,7 @@
       h1: 'Skill per la traduzione di videogiochi',
       lead: 'Skill di Claude (manuali di lavoro) per creare patch di traduzione per giochi PC. Raccolgono tecniche, scelte e trappole emerse traducendo in giapponese un centinaio di giochi PC in inglese, dai titoli DOS ai motori più recenti come Unity e Unreal: analisi, inserimento del testo, codifiche e font, traduzione, test e pubblicazione. Ogni edizione è riscritta per la lingua di arrivo e contiene note documentate su quella lingua.',
       pick: 'Scegli la lingua in cui tradurre',
+      all: 'Esiste anche un\'edizione unificata che copre tutte le 13 lingue e traduce da una qualsiasi a qualsiasi altra (per esempio giapponese → tedesco): ' + GLS,
       pickNote: 'Ogni skill è una cartella con un file SKILL.md e file di riferimento. Ogni edizione contiene anche note per tradurre <i>da</i> quella lingua.',
       srcEn: 'Dall\'inglese', srcMany: 'Dal giapponese, cinese, coreano, tedesco, francese e altre lingue',
       enEd: 'Edizione inglese', yours: 'La tua lingua',
@@ -608,6 +620,7 @@
       h1: 'Навыки для перевода игр',
       lead: 'Навыки Claude (рабочие руководства) для создания патчей-переводов ПК-игр. В них собраны приёмы, решения и подводные камни, накопленные при переводе на японский около 100 англоязычных ПК-игр — от DOS-игр до современных движков вроде Unity и Unreal: исследование, внедрение текста, кодировки и шрифты, перевод, тестирование и выпуск. Каждое издание переписано под свой целевой язык и содержит заметки об этом языке со ссылками на источники.',
       pick: 'Выберите язык, на который переводите',
+      all: 'Есть и объединённое издание: оно охватывает все 13 языков и позволяет переводить с любого из них на любой другой (например, с японского на немецкий): ' + GLS,
       pickNote: 'Каждый навык — это папка с файлом SKILL.md и справочными файлами. В каждом издании есть и заметки о переводе <i>с</i> этого языка.',
       srcEn: 'С английского', srcMany: 'С японского, китайского, корейского, немецкого, французского и других языков',
       enEd: 'Английское издание', yours: 'Ваш язык',
@@ -654,6 +667,7 @@
       h1: 'Umiejętności do tłumaczenia gier',
       lead: 'Umiejętności Claude (podręczniki robocze) do tworzenia łatek z tłumaczeniem gier na PC. Zebrano w nich techniki, decyzje i pułapki z tłumaczenia na japoński około 100 anglojęzycznych gier na PC — od tytułów na DOS-a po nowsze silniki, takie jak Unity i Unreal: analizę, podmianę tekstu, kodowania i czcionki, tłumaczenie, testy i wydanie. Każde wydanie napisano od nowa pod język docelowy; zawiera ono też notatki o tym języku z podanymi źródłami.',
       pick: 'Wybierz język, na który chcesz tłumaczyć',
+      all: 'Jest też wydanie łączone, które obejmuje wszystkie 13 języków i pozwala tłumaczyć z dowolnego z nich na dowolny inny (na przykład z japońskiego na niemiecki): ' + GLS,
       pickNote: 'Każda umiejętność to folder z plikiem SKILL.md i plikami referencyjnymi. Każde wydanie zawiera też notatki o tłumaczeniu <i>z</i> tego języka.',
       srcEn: 'Z angielskiego', srcMany: 'Z japońskiego, chińskiego, koreańskiego, niemieckiego, francuskiego i innych języków',
       enEd: 'Wydanie angielskie', yours: 'Twój język',
@@ -700,6 +714,7 @@
       h1: 'Oyun Çevirisi Becerileri',
       lead: 'PC oyunlarına çeviri yaması hazırlamak için Claude becerileri (çalışma kılavuzları). DOS oyunlarından Unity ve Unreal gibi yeni motorlara kadar yaklaşık 100 İngilizce PC oyununu Japoncaya çevirirken edinilen teknikleri, kararları ve tuzakları bir araya getirir: inceleme, metin yerleştirme, karakter kodlamaları ve yazı tipleri, çeviri, test ve yayın. Her sürüm kendi hedef dili için yeniden yazılmıştır ve o dile dair kaynaklı notlar içerir.',
       pick: 'Çevireceğiniz dili seçin',
+      all: '13 dilin hepsini kapsayan ve herhangi birinden diğerine çeviri yapabilen birleşik bir sürüm de var (örneğin Japoncadan Almancaya): ' + GLS,
       pickNote: 'Her beceri, bir SKILL.md dosyası ile başvuru dosyalarından oluşan bir klasördür. Her sürümde, o dilden çeviri yaparken işe yarayacak notlar da bulunur.',
       srcEn: 'İngilizceden', srcMany: 'Japonca, Çince, Korece, Almanca, Fransızca ve diğer dillerden',
       enEd: 'İngilizce sürüm', yours: 'Sizin diliniz',
