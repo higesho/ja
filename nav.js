@@ -126,7 +126,7 @@
     { name: 'ヘクスプロア', base: G + 'hexplore-ja/', repo: 'hexplore-ja' },
     { name: 'IVAN（イワン）', base: G + 'ivan-ja/', repo: 'ivan-ja' },
     { name: 'Darkest Hour', base: G + 'darkesthour-ja/', repo: 'darkesthour-ja' },
-    { name: 'ケイブス・オブ・クアド', base: G + 'qud-ja/', repo: 'qud-ja' },
+    { name: 'ケイブス・オブ・カッド', base: G + 'qud-ja/', repo: 'qud-ja' },
     { name: 'FroxComposband HD 単体版', base: G + 'frox-hd2d-solo/', repo: 'frox-hd2d-solo' },
     { name: '変愚蛮怒HD 単体版', base: G + 'hengband-hd2d-solo/', repo: 'hengband-hd2d-solo' },
     /* tool: true は作品ではない道具のページ（帯では「ツール」の欄に並べる） */
