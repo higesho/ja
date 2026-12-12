@@ -96,7 +96,7 @@
     { name: 'スペルフォース', label: 'スペルフォース シリーズ', base: G + 'spellforce-ja/', repo: 'spellforce-ja', titles: [
       ['sf1/', 'スペルフォース'], ['sf2/', 'スペルフォース2'], ['sf2fid/', 'スペルフォース2 フェイス・イン・デスティニー']] },
     { name: 'エスカロン', label: 'エスカロン シリーズ', base: G + 'eschalon-ja/', repo: 'eschalon-ja', titles: [
-      ['book1/', 'エスカロン ブックI'], ['book2/', 'エスカロン ブックII']] },
+      ['book1/', 'エスカロン ブックI'], ['book2/', 'エスカロン ブックII'], ['book3/', 'エスカロン ブックIII']] },
     { name: 'シベリア', label: 'シベリア シリーズ', base: G + 'syberia-ja/', repo: 'syberia-ja', titles: [
       ['syberia1/', 'シベリア'], ['syberia2/', 'シベリア2'], ['syberia3/', 'シベリア3']] }
   ];
