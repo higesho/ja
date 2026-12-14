@@ -156,7 +156,17 @@
     { name: 'Roadwarden 日本語化パッチ', url: 'https://fugashi.net/mods/roadwarden' },
     { name: 'Dragon Age II 日本語化MOD', url: 'https://www.nexusmods.com/dragonage2/mods/4698', note: 'Nexus Mods' },
     { name: 'Civilization III 日本語化パッチ（Steam 版）', url: 'https://github.com/tachigigas-sys/civ3-/releases/tag/v1.0.0',
-      more: [['配布（GitHub）', 'https://github.com/tachigigas-sys/civ3-/releases/tag/v1.0.0'], ['紹介ポスト', 'https://x.com/sochin6/status/2098054660020130257']] }
+      more: [['配布（GitHub）', 'https://github.com/tachigigas-sys/civ3-/releases/tag/v1.0.0'], ['紹介ポスト', 'https://x.com/sochin6/status/2098054660020130257']] },
+    { name: 'Tomb Raider: Underworld 日本語化パッチ', url: 'https://github.com/I-love-rings/TombRaiderUnderworld-JP/releases/tag/v1.0.1',
+      more: [['配布（GitHub）', 'https://github.com/I-love-rings/TombRaiderUnderworld-JP/releases/tag/v1.0.1'], ['紹介ポスト', 'https://x.com/Great_Dark_One/status/2132394229934747883']] },
+    { name: 'Tomb Raider: The Last Revelation 日本語化パッチ', url: 'https://github.com/I-love-rings/TombRaiderTheLastRevelation-JP/releases/tag/v1.1.0',
+      more: [['配布（GitHub）', 'https://github.com/I-love-rings/TombRaiderTheLastRevelation-JP/releases/tag/v1.1.0'], ['ゲーム本編（GOG）', 'https://www.gog.com/en/game/tomb_raider_the_last_revelation_chronicles'], ['紹介ポスト', 'https://x.com/Great_Dark_One/status/2131608488636035423']] },
+    { name: 'Tomb Raider: Anniversary 日本語化パッチ', url: 'https://github.com/I-love-rings/TombRaiderAnniversary-JP/releases/tag/v1.0.0',
+      more: [['配布（GitHub）', 'https://github.com/I-love-rings/TombRaiderAnniversary-JP/releases/tag/v1.0.0'], ['ゲーム本編（Steam）', 'https://store.steampowered.com/app/8000/Tomb_Raider_Anniversary/'], ['紹介ポスト', 'https://x.com/Great_Dark_One/status/2131578785267122368']] },
+    { name: 'Tomb Raider: Legend 日本語化パッチ', url: 'https://github.com/I-love-rings/TombRaiderLegend-JP/releases/tag/v1.0.0',
+      more: [['配布（GitHub）', 'https://github.com/I-love-rings/TombRaiderLegend-JP/releases/tag/v1.0.0'], ['ゲーム本編（GOG）', 'https://www.gog.com/en/game/tomb_raider_legend'], ['紹介ポスト', 'https://x.com/Great_Dark_One/status/2131581792247562670']] },
+    { name: 'SpellForce 3 日本語化MOD 完全版 FINAL', url: 'https://www.mediafire.com/file/o8wnjia6dzns608/SpellForce_3_%E6%97%A5%E6%9C%AC%E8%AA%9E%E5%8C%96MOD%E5%AE%8C%E5%85%A8%E7%89%88FINAL.7z/file',
+      more: [['配布（MediaFire）', 'https://www.mediafire.com/file/o8wnjia6dzns608/SpellForce_3_%E6%97%A5%E6%9C%AC%E8%AA%9E%E5%8C%96MOD%E5%AE%8C%E5%85%A8%E7%89%88FINAL.7z/file'], ['ゲーム本編（Steam）', 'https://store.steampowered.com/bundle/11162/SpellForce_3_Loyalty_Pack/'], ['紹介ポスト', 'https://x.com/GutsOsomatu/status/2132158565393813780']] }
   ];
 
   function abs(base, u) { return /^https?:/.test(u) ? u : base + u; }
