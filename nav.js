@@ -98,7 +98,9 @@
     { name: 'エスカロン', label: 'エスカロン シリーズ', base: G + 'eschalon-ja/', repo: 'eschalon-ja', titles: [
       ['book1/', 'エスカロン ブックI'], ['book2/', 'エスカロン ブックII'], ['book3/', 'エスカロン ブックIII']] },
     { name: 'シベリア', label: 'シベリア シリーズ', base: G + 'syberia-ja/', repo: 'syberia-ja', titles: [
-      ['syberia1/', 'シベリア'], ['syberia2/', 'シベリア2'], ['syberia3/', 'シベリア3']] }
+      ['syberia1/', 'シベリア'], ['syberia2/', 'シベリア2'], ['syberia3/', 'シベリア3']] },
+    { name: 'セイクリッド', label: 'セイクリッド シリーズ', base: G + 'sacred-ja/', repo: 'sacred-ja', titles: [
+      ['gold/', 'セイクリッド ゴールド']] }
   ];
 
   /* 単体の作品: pages はそのサイトの中のページ（あれば） */
