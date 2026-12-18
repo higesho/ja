@@ -105,7 +105,7 @@
     { name: 'ゴシック', label: 'ゴシック シリーズ', base: G + 'gothic-ja/', repo: 'gothic-ja', titles: [
       ['gothic1/', 'ゴシック']] },
     { name: 'アークス・ファタリス', label: 'アークス・ファタリス', base: G + 'arx-ja/', repo: 'arx-ja', titles: [
-      ['arx/', 'アークス・ファタリス']] }
+      ['arx/', 'アークス・ファタリス'], ['libertatis/', 'アークス・ファタリス（Arx Libertatis 版）']] }
   ];
 
   /* 単体の作品: pages はそのサイトの中のページ（あれば） */
