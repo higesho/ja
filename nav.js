@@ -101,7 +101,9 @@
     { name: 'シベリア', label: 'シベリア シリーズ', base: G + 'syberia-ja/', repo: 'syberia-ja', titles: [
       ['syberia1/', 'シベリア'], ['syberia2/', 'シベリア2'], ['syberia3/', 'シベリア3']] },
     { name: 'セイクリッド', label: 'セイクリッド シリーズ', base: G + 'sacred-ja/', repo: 'sacred-ja', titles: [
-      ['gold/', 'セイクリッド ゴールド']] }
+      ['gold/', 'セイクリッド ゴールド']] },
+    { name: 'ゴシック', label: 'ゴシック シリーズ', base: G + 'gothic-ja/', repo: 'gothic-ja', titles: [
+      ['gothic1/', 'ゴシック']] }
   ];
 
   /* 単体の作品: pages はそのサイトの中のページ（あれば） */
