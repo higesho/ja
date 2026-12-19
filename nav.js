@@ -103,7 +103,7 @@
     { name: 'セイクリッド', label: 'セイクリッド シリーズ', base: G + 'sacred-ja/', repo: 'sacred-ja', titles: [
       ['gold/', 'セイクリッド ゴールド']] },
     { name: 'ゴシック', label: 'ゴシック シリーズ', base: G + 'gothic-ja/', repo: 'gothic-ja', titles: [
-      ['gothic1/', 'ゴシック']] }
+      ['gothic1/', 'ゴシック'], ['gothic2/', 'ゴシック II']] }
   ];
 
   /* 単体の作品: pages はそのサイトの中のページ（あれば） */
