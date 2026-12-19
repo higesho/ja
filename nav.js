@@ -138,6 +138,7 @@
     { name: '変愚蛮怒HD 単体版', base: G + 'hengband-hd2d-solo/', repo: 'hengband-hd2d-solo' },
     { name: 'アークス・ファタリス', base: G + 'arx-ja/', repo: 'arx-ja' },
     { name: 'ダークランズ', base: G + 'darklands-ja/', repo: 'darklands-ja' },
+    { name: 'トゥー・ワールド', base: G + 'twoworlds-ja/', repo: 'twoworlds-ja' },
     /* tool: true は作品ではない道具のページ（帯では「ツール」の欄に並べる） */
     { name: 'ゲーム翻訳スキル', base: TOP + 'skills/', repo: 'jp-localization-skill', tool: true }
   ];
