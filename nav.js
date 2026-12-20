@@ -103,7 +103,9 @@
     { name: 'セイクリッド', label: 'セイクリッド シリーズ', base: G + 'sacred-ja/', repo: 'sacred-ja', titles: [
       ['gold/', 'セイクリッド ゴールド']] },
     { name: 'ゴシック', label: 'ゴシック シリーズ', base: G + 'gothic-ja/', repo: 'gothic-ja', titles: [
-      ['gothic1/', 'ゴシック'], ['gothic2/', 'ゴシック II']] }
+      ['gothic1/', 'ゴシック'], ['gothic2/', 'ゴシック II']] },
+    { name: 'トゥー・ワールド', label: 'トゥー・ワールド シリーズ', base: G + 'twoworlds-ja/', repo: 'twoworlds-ja', titles: [
+      ['tw1/', 'トゥー・ワールド'], ['tw2/', 'トゥー・ワールド II']] }
   ];
 
   /* 単体の作品: pages はそのサイトの中のページ（あれば） */
@@ -138,7 +140,6 @@
     { name: '変愚蛮怒HD 単体版', base: G + 'hengband-hd2d-solo/', repo: 'hengband-hd2d-solo' },
     { name: 'アークス・ファタリス', base: G + 'arx-ja/', repo: 'arx-ja' },
     { name: 'ダークランズ', base: G + 'darklands-ja/', repo: 'darklands-ja' },
-    { name: 'トゥー・ワールド', base: G + 'twoworlds-ja/', repo: 'twoworlds-ja' },
     /* tool: true は作品ではない道具のページ（帯では「ツール」の欄に並べる） */
     { name: 'ゲーム翻訳スキル', base: TOP + 'skills/', repo: 'jp-localization-skill', tool: true }
   ];
