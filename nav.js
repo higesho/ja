@@ -50,7 +50,7 @@
     { name: 'キングズ・クエスト', label: 'キングズ・クエスト シリーズ', base: G + 'kq-ja/', repo: 'kq-ja', titles: [
       ['kq1/', '第1作'], ['kq2/', '第2作'], ['kq3/', '第3作'], ['kq4/', '第4作'], ['kq5/', '第5作'], ['kq6/', '第6作'], ['kq7/', '第7作'], ['kq8/', '第8作']] },
     { name: 'クエスト・フォー・グローリー', label: 'クエスト・フォー・グローリー シリーズ', base: G + 'qfg-ja/', repo: 'qfg-ja', titles: [
-      ['qfg1/', '第1作'], ['qfg2/', '第2作']] },
+      ['qfg1/', '第1作'], ['qfg2/', '第2作'], ['qfg3/', '第3作']] },
     { name: 'アローン・イン・ザ・ダーク', label: 'アローン・イン・ザ・ダーク シリーズ', base: G + 'aitd-ja/', repo: 'aitd-ja', titles: [
       ['aitd1/', '第1作'], ['aitd2/', '第2作'], ['aitd3/', '第3作']] },
     { name: 'ジャグド・アライアンス', label: 'ジャグド・アライアンス シリーズ', base: G + 'jagged-alliance-ja/', repo: 'jagged-alliance-ja', titles: [
