@@ -89,6 +89,8 @@
       ['moo1/', 'マスター・オブ・オリオン'], ['moo2/', 'マスター・オブ・オリオン2']] },
     { name: 'ディヴィニティ', label: 'ディヴィニティ シリーズ', base: G + 'divinity-ja/', repo: 'divinity-ja', titles: [
       [G + 'divinedivinity-ja/', 'ディヴァイン・ディヴィニティ', 'divinedivinity-ja'], [G + 'beyonddivinity-ja/', 'ビヨンド・ディヴィニティ', 'beyonddivinity-ja'], ['divinity2/', 'ディヴィニティII'], ['dragoncommander/', 'ドラゴン・コマンダー']] },
+    { name: 'X', label: 'X シリーズ', base: G + 'x-ja/', repo: 'x-ja', titles: [
+      ['xtension/', 'X-Tension']] },
     { name: 'スター・ウォーズ KOTOR', label: 'スター・ウォーズ ナイツ・オブ・ジ・オールド・リパブリック シリーズ', base: G + 'kotor-ja/', repo: 'kotor-ja', titles: [
       ['kotor1/', 'ナイツ・オブ・ジ・オールド・リパブリック'], ['kotor2/', 'ナイツ・オブ・ジ・オールド・リパブリック II']] },
     { name: 'Fallout', label: 'Fallout シリーズ', base: G + 'fallout-ja/', repo: 'fallout-ja', titles: [
