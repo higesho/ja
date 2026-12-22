@@ -146,6 +146,7 @@
     { name: 'ジェッタトゥーラ', base: G + 'jettatura-ja/', repo: 'jettatura-ja' },
     { name: 'レイル・オブ・メビウス', base: G + 'railofmobius-ja/', repo: 'railofmobius-ja' },
     { name: 'カートライフ', base: G + 'cartlife-ja/', repo: 'cartlife-ja' },
+    { name: 'ディンズ・カース', base: G + 'dinscurse-ja/', repo: 'dinscurse-ja' },
     /* tool: true は作品ではない道具のページ（帯では「ツール」の欄に並べる） */
     { name: 'ゲーム翻訳スキル', base: TOP + 'skills/', repo: 'jp-localization-skill', tool: true }
   ];
