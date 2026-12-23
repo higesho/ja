@@ -161,6 +161,7 @@
     { name: 'ディンズ・カース', base: G + 'dinscurse-ja/', repo: 'dinscurse-ja' },
     { name: 'プリンス・オブ・チン', base: G + 'princeofqin-ja/', repo: 'princeofqin-ja' },
     { name: 'ザ・クエスト', base: G + 'thequest-ja/', repo: 'thequest-ja' },
+    { name: 'LOOM（ルーム）', base: G + 'loom-ja/', repo: 'loom-ja' },
     /* tool: true は作品ではない道具のページ（帯では「ツール」の欄に並べる） */
     { name: 'ゲーム翻訳スキル', base: TOP + 'skills/', repo: 'jp-localization-skill', tool: true }
   ];
