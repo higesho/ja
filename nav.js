@@ -112,7 +112,8 @@
     { name: 'トゥー・ワールド', label: 'トゥー・ワールド シリーズ', base: G + 'twoworlds-ja/', repo: 'twoworlds-ja', titles: [
       ['tw1/', 'トゥー・ワールド'], ['tw2/', 'トゥー・ワールド II']] },
     { name: 'ベトレイアル', label: 'ベトレイアル シリーズ', base: G + 'betrayal-ja/', repo: 'betrayal-ja', titles: [
-      ['krondor/', 'ベトレイアル・アット・クロンドール'], ['antara/', 'ベトレイアル・イン・アンタラ']] }
+      ['krondor/', 'ベトレイアル・アット・クロンドール'], ['antara/', 'ベトレイアル・イン・アンタラ'],
+      [G + 'returntokrondor-ja/', 'リターン・トゥ・クロンドール', 'returntokrondor-ja']] }
   ];
 
   /* 単体の作品: pages はそのサイトの中のページ（あれば） */
@@ -152,7 +153,6 @@
     { name: 'カートライフ', base: G + 'cartlife-ja/', repo: 'cartlife-ja' },
     { name: 'ディンズ・カース', base: G + 'dinscurse-ja/', repo: 'dinscurse-ja' },
     { name: 'プリンス・オブ・チン', base: G + 'princeofqin-ja/', repo: 'princeofqin-ja' },
-    { name: 'リターン・トゥ・クロンドール', base: G + 'returntokrondor-ja/', repo: 'returntokrondor-ja' },
     /* tool: true は作品ではない道具のページ（帯では「ツール」の欄に並べる） */
     { name: 'ゲーム翻訳スキル', base: TOP + 'skills/', repo: 'jp-localization-skill', tool: true }
   ];
