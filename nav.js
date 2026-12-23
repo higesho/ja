@@ -126,7 +126,7 @@
     { name: 'ルーン', label: 'ルーン シリーズ', base: G + 'rune-ja/', repo: 'rune-ja', titles: [
       ['runeclassic/', 'ルーン クラシック']] },
     { name: 'Sniper Elite', label: 'Sniper Elite シリーズ', base: G + 'sniperelite-ja/', repo: 'sniperelite-ja', titles: [
-      ['se1/', 'Sniper Elite']] }
+      ['se1/', 'Sniper Elite'], ['v2/', 'Sniper Elite V2']] }
   ];
 
   /* 単体の作品: pages はそのサイトの中のページ（あれば） */
