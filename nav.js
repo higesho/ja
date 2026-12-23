@@ -114,7 +114,9 @@
       ['tw1/', 'トゥー・ワールド'], ['tw2/', 'トゥー・ワールド II']] },
     { name: 'ベトレイアル', label: 'ベトレイアル シリーズ', base: G + 'betrayal-ja/', repo: 'betrayal-ja', titles: [
       ['krondor/', 'ベトレイアル・アット・クロンドール'], ['antara/', 'ベトレイアル・イン・アンタラ'],
-      [G + 'returntokrondor-ja/', 'リターン・トゥ・クロンドール', 'returntokrondor-ja']] }
+      [G + 'returntokrondor-ja/', 'リターン・トゥ・クロンドール', 'returntokrondor-ja']] },
+    { name: 'モンキー・アイランド', label: 'モンキー・アイランド シリーズ', base: G + 'monkeyisland-ja/', repo: 'monkeyisland-ja', titles: [
+      ['mi1/', 'モンキー・アイランドの秘密']] }
   ];
 
   /* 単体の作品: pages はそのサイトの中のページ（あれば） */
