@@ -117,7 +117,7 @@
       ['krondor/', 'ベトレイアル・アット・クロンドール'], ['antara/', 'ベトレイアル・イン・アンタラ'],
       [G + 'returntokrondor-ja/', 'リターン・トゥ・クロンドール', 'returntokrondor-ja']] },
     { name: 'モンキー・アイランド', label: 'モンキー・アイランド シリーズ', base: G + 'monkeyisland-ja/', repo: 'monkeyisland-ja', titles: [
-      ['mi1/', 'モンキー・アイランドの秘密']] }
+      ['mi1/', 'モンキー・アイランドの秘密'], ['mi2/', 'モンキー・アイランド2 ルチャックの復讐']] }
   ];
 
   /* 単体の作品: pages はそのサイトの中のページ（あれば） */
