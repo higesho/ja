@@ -167,6 +167,7 @@
     { name: 'ファイブ・デーツ', base: G + 'fivedates-ja/', repo: 'fivedates-ja' },
     { name: 'ヘルゲート：ロンドン', base: G + 'hellgate-ja/', repo: 'hellgate-ja' },
     { name: 'シルヴァー', base: G + 'silver-ja/', repo: 'silver-ja' },
+    { name: 'ソーサリー！ 第1部・第2部', base: G + 'sorcery-ja/', repo: 'sorcery-ja' },
     /* tool: true は作品ではない道具のページ（帯では「ツール」の欄に並べる） */
     { name: 'ゲーム翻訳スキル', base: TOP + 'skills/', repo: 'jp-localization-skill', tool: true }
   ];
