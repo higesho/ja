@@ -163,6 +163,7 @@
     { name: 'ザ・クエスト', base: G + 'thequest-ja/', repo: 'thequest-ja' },
     { name: 'LOOM（ルーム）', base: G + 'loom-ja/', repo: 'loom-ja' },
     { name: 'ファイブ・デーツ', base: G + 'fivedates-ja/', repo: 'fivedates-ja' },
+    { name: 'ヘルゲート：ロンドン', base: G + 'hellgate-ja/', repo: 'hellgate-ja' },
     /* tool: true は作品ではない道具のページ（帯では「ツール」の欄に並べる） */
     { name: 'ゲーム翻訳スキル', base: TOP + 'skills/', repo: 'jp-localization-skill', tool: true }
   ];
