@@ -123,6 +123,8 @@
       ['longestjourney/', 'ザ・ロンゲスト・ジャーニー'], ['dreamfall/', 'ドリームフォール'], ['chapters/', 'ドリームフォール チャプターズ']] },
     { name: 'Silent Storm', label: 'Silent Storm シリーズ', base: G + 'silentstorm-ja/', repo: 'silentstorm-ja', titles: [
       ['silentstorm/', 'Silent Storm'], ['sentinels/', 'Silent Storm: Sentinels']] },
+    { name: 'ルーン', label: 'ルーン シリーズ', base: G + 'rune-ja/', repo: 'rune-ja', titles: [
+      ['runeclassic/', 'ルーン クラシック']] },
     { name: 'Sniper Elite', label: 'Sniper Elite シリーズ', base: G + 'sniperelite-ja/', repo: 'sniperelite-ja', titles: [
       ['se1/', 'Sniper Elite']] }
   ];
