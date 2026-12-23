@@ -119,7 +119,7 @@
     { name: 'モンキー・アイランド', label: 'モンキー・アイランド シリーズ', base: G + 'monkeyisland-ja/', repo: 'monkeyisland-ja', titles: [
       ['mi1/', 'モンキー・アイランドの秘密'], ['mi2/', 'モンキー・アイランド2 ルチャックの復讐'], ['mi3/', 'モンキー・アイランドの呪い']] },
     { name: 'ロンゲスト・ジャーニー', label: 'ロンゲスト・ジャーニー シリーズ', base: G + 'longestjourney-ja/', repo: 'longestjourney-ja', titles: [
-      ['dreamfall/', 'ドリームフォール']] }
+      ['dreamfall/', 'ドリームフォール'], ['chapters/', 'ドリームフォール チャプターズ']] }
   ];
 
   /* 単体の作品: pages はそのサイトの中のページ（あれば） */
