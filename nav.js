@@ -65,7 +65,7 @@
       [G + 'avernum5-jp/', 'アヴァーナム5', 'avernum5-jp'], [G + 'avernum6-jp/', 'アヴァーナム6', 'avernum6-jp'],
       [G + 'avadon-tbf-jp/', 'アヴァドン', 'avadon-tbf-jp'], [G + 'avadon2-jp/', 'アヴァドン2', 'avadon2-jp'],
       [G + 'avadon3-tw-jp/', 'アヴァドン3', 'avadon3-tw-jp'], [G + 'geneforge1-jp/', 'ジーンフォージ1', 'geneforge1-jp'],
-      [G + 'geneforge2-jp/', 'ジーンフォージ2', 'geneforge2-jp'],
+      [G + 'geneforge2-jp/', 'ジーンフォージ2', 'geneforge2-jp'], [G + 'geneforge3-jp/', 'ジーンフォージ3', 'geneforge3-jp'],
       [G + 'queenswish-jp/', 'クイーンズ・ウィッシュ', 'queenswish-jp'],
       [G + 'queenswish-jp/qw2/', 'クイーンズ・ウィッシュ2', 'queenswish-jp']] },
     { name: '9th Dawn', label: '9th Dawn シリーズ', base: G + '9thdawn-ja/', repo: '9thdawn-ja', titles: [
