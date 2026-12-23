@@ -117,7 +117,8 @@
       ['krondor/', 'ベトレイアル・アット・クロンドール'], ['antara/', 'ベトレイアル・イン・アンタラ'],
       [G + 'returntokrondor-ja/', 'リターン・トゥ・クロンドール', 'returntokrondor-ja']] },
     { name: 'モンキー・アイランド', label: 'モンキー・アイランド シリーズ', base: G + 'monkeyisland-ja/', repo: 'monkeyisland-ja', titles: [
-      ['mi1/', 'モンキー・アイランドの秘密'], ['mi2/', 'モンキー・アイランド2 ルチャックの復讐'], ['mi3/', 'モンキー・アイランドの呪い']] },
+      ['mi1/', 'モンキー・アイランドの秘密'], ['mi2/', 'モンキー・アイランド2 ルチャックの復讐'], ['mi3/', 'モンキー・アイランドの呪い'],
+      ['mi4/', 'エスケープ・フロム・モンキー・アイランド']] },
     { name: 'ロンゲスト・ジャーニー', label: 'ロンゲスト・ジャーニー シリーズ', base: G + 'longestjourney-ja/', repo: 'longestjourney-ja', titles: [
       ['dreamfall/', 'ドリームフォール'], ['chapters/', 'ドリームフォール チャプターズ']] }
   ];
