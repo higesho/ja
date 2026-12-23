@@ -120,7 +120,9 @@
       ['mi1/', 'モンキー・アイランドの秘密'], ['mi2/', 'モンキー・アイランド2 ルチャックの復讐'], ['mi3/', 'モンキー・アイランドの呪い'],
       ['mi4/', 'エスケープ・フロム・モンキー・アイランド']] },
     { name: 'ロンゲスト・ジャーニー', label: 'ロンゲスト・ジャーニー シリーズ', base: G + 'longestjourney-ja/', repo: 'longestjourney-ja', titles: [
-      ['longestjourney/', 'ザ・ロンゲスト・ジャーニー'], ['dreamfall/', 'ドリームフォール'], ['chapters/', 'ドリームフォール チャプターズ']] }
+      ['longestjourney/', 'ザ・ロンゲスト・ジャーニー'], ['dreamfall/', 'ドリームフォール'], ['chapters/', 'ドリームフォール チャプターズ']] },
+    { name: 'Silent Storm', label: 'Silent Storm シリーズ', base: G + 'silentstorm-ja/', repo: 'silentstorm-ja', titles: [
+      ['silentstorm/', 'Silent Storm']] }
   ];
 
   /* 単体の作品: pages はそのサイトの中のページ（あれば） */
