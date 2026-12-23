@@ -122,7 +122,7 @@
     { name: 'ロンゲスト・ジャーニー', label: 'ロンゲスト・ジャーニー シリーズ', base: G + 'longestjourney-ja/', repo: 'longestjourney-ja', titles: [
       ['longestjourney/', 'ザ・ロンゲスト・ジャーニー'], ['dreamfall/', 'ドリームフォール'], ['chapters/', 'ドリームフォール チャプターズ']] },
     { name: 'Silent Storm', label: 'Silent Storm シリーズ', base: G + 'silentstorm-ja/', repo: 'silentstorm-ja', titles: [
-      ['silentstorm/', 'Silent Storm']] }
+      ['silentstorm/', 'Silent Storm'], ['sentinels/', 'Silent Storm: Sentinels']] }
   ];
 
   /* 単体の作品: pages はそのサイトの中のページ（あれば） */
