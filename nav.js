@@ -117,7 +117,7 @@
     { name: 'セイクリッド', label: 'セイクリッド シリーズ', base: G + 'sacred-ja/', repo: 'sacred-ja', titles: [
       ['gold/', 'セイクリッド ゴールド']] },
     { name: 'ゴシック', label: 'ゴシック シリーズ', base: G + 'gothic-ja/', repo: 'gothic-ja', titles: [
-      ['gothic1/', 'ゴシック'], ['gothic2/', 'ゴシック II'], ['gothic3/', 'ゴシック 3'], ['gothic3fg/', 'ゴシック 3 フォーセイクン・ゴッズ']] },
+      ['gothic1/', 'ゴシック'], ['gothic2/', 'ゴシック II'], ['gothic3/', 'ゴシック 3'], ['gothic3fg/', 'ゴシック 3 フォーセイクン・ゴッズ'], ['arcania/', 'アルカニア']] },
     { name: 'トゥー・ワールド', label: 'トゥー・ワールド シリーズ', base: G + 'twoworlds-ja/', repo: 'twoworlds-ja', titles: [
       ['tw1/', 'トゥー・ワールド'], ['tw2/', 'トゥー・ワールド II']] },
     { name: 'ベトレイアル', label: 'ベトレイアル シリーズ', base: G + 'betrayal-ja/', repo: 'betrayal-ja', titles: [
