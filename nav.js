@@ -133,7 +133,9 @@
     { name: 'ルーン', label: 'ルーン シリーズ', base: G + 'rune-ja/', repo: 'rune-ja', titles: [
       ['runeclassic/', 'ルーン クラシック']] },
     { name: 'Sniper Elite', label: 'Sniper Elite シリーズ', base: G + 'sniperelite-ja/', repo: 'sniperelite-ja', titles: [
-      ['se1/', 'Sniper Elite'], ['v2/', 'Sniper Elite V2']] }
+      ['se1/', 'Sniper Elite'], ['v2/', 'Sniper Elite V2']] },
+    { name: 'Battlestations', label: 'Battlestations シリーズ', base: G + 'battlestations-ja/', repo: 'battlestations-ja', titles: [
+      ['midway/', 'Battlestations: Midway'], ['pacific/', 'Battlestations: Pacific']] }
   ];
 
   /* 単体の作品: pages はそのサイトの中のページ（あれば） */
