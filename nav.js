@@ -104,6 +104,8 @@
       ['tactics/', 'Fallout Tactics'], ['shelter/', 'Fallout Shelter']] },
     { name: 'ドラゴンエイジ', label: 'ドラゴンエイジ シリーズ', base: G + 'dragonage-ja/', repo: 'dragonage-ja', titles: [
       ['origins/', 'ドラゴンエイジ：オリジンズ']] },
+    { name: 'ファイブ・デーツ', label: 'ファイブ・デーツ シリーズ', base: G + 'fivedates-series-ja/', repo: 'fivedates-series-ja', titles: [
+      [G + 'fivedates-ja/', 'ファイブ・デーツ', 'fivedates-ja'], [G + 'tendates-ja/', 'テン・デーツ', 'tendates-ja']] },
     { name: 'ドラッケン', label: 'ドラッケン シリーズ', base: G + 'drakkhen-series-ja/', repo: 'drakkhen-series-ja', titles: [
       [G + 'drakkhen-ja/', 'ドラッケン', 'drakkhen-ja'], [G + 'dragonview-ja/', 'ドラゴンビュー', 'dragonview-ja']] },
     { name: 'スペルフォース', label: 'スペルフォース シリーズ', base: G + 'spellforce-ja/', repo: 'spellforce-ja', titles: [
@@ -173,8 +175,6 @@
     { name: 'プリンス・オブ・チン', base: G + 'princeofqin-ja/', repo: 'princeofqin-ja' },
     { name: 'ザ・クエスト', base: G + 'thequest-ja/', repo: 'thequest-ja' },
     { name: 'LOOM（ルーム）', base: G + 'loom-ja/', repo: 'loom-ja' },
-    { name: 'ファイブ・デーツ', base: G + 'fivedates-ja/', repo: 'fivedates-ja' },
-    { name: 'テン・デーツ', base: G + 'tendates-ja/', repo: 'tendates-ja' },
     { name: 'ヘルゲート：ロンドン', base: G + 'hellgate-ja/', repo: 'hellgate-ja' },
     { name: 'シルヴァー', base: G + 'silver-ja/', repo: 'silver-ja' },
     { name: 'ソーサリー！ 第1部・第2部', base: G + 'sorcery-ja/', repo: 'sorcery-ja' },
