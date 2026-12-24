@@ -185,6 +185,7 @@
     { name: 'プラネッツ・エッジ', base: G + 'planetsedge-ja/', repo: 'planetsedge-ja' },
     { name: 'ポートロイヤル 2', base: G + 'portroyale-ja/', repo: 'portroyale-ja' },
     { name: 'デモクラシー 3', base: G + 'democracy3-ja/', repo: 'democracy3-ja' },
+    { name: 'キャピタリズム 2', base: G + 'capitalism2-ja/', repo: 'capitalism2-ja' },
     /* tool: true は作品ではない道具のページ（帯では「ツール」の欄に並べる） */
     { name: 'ゲーム翻訳スキル', base: TOP + 'skills/', repo: 'jp-localization-skill', tool: true }
   ];
