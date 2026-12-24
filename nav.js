@@ -177,7 +177,11 @@
     { name: 'LOOM（ルーム）', base: G + 'loom-ja/', repo: 'loom-ja' },
     { name: 'ヘルゲート：ロンドン', base: G + 'hellgate-ja/', repo: 'hellgate-ja' },
     { name: 'シルヴァー', base: G + 'silver-ja/', repo: 'silver-ja' },
-    { name: 'ソーサリー！ 第1部・第2部', base: G + 'sorcery-ja/', repo: 'sorcery-ja' },
+    { name: 'ソーサリー！', label: 'ソーサリー！ シリーズ', base: G + 'sorcery-ja/', repo: 'sorcery-ja', titles: [
+      ['part12/', 'ソーサリー！ 第1部・第2部'],
+      ['part3/', 'ソーサリー！ 第3部「七匹の大蛇」'],
+      ['part4/', 'ソーサリー！ 第4部「王たちの冠」']
+    ] },
     { name: 'プラネッツ・エッジ', base: G + 'planetsedge-ja/', repo: 'planetsedge-ja' },
     { name: 'ポートロイヤル 2', base: G + 'portroyale-ja/', repo: 'portroyale-ja' },
     { name: 'デモクラシー 3', base: G + 'democracy3-ja/', repo: 'democracy3-ja' },
