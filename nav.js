@@ -174,6 +174,7 @@
     { name: 'ザ・クエスト', base: G + 'thequest-ja/', repo: 'thequest-ja' },
     { name: 'LOOM（ルーム）', base: G + 'loom-ja/', repo: 'loom-ja' },
     { name: 'ファイブ・デーツ', base: G + 'fivedates-ja/', repo: 'fivedates-ja' },
+    { name: 'テン・デーツ', base: G + 'tendates-ja/', repo: 'tendates-ja' },
     { name: 'ヘルゲート：ロンドン', base: G + 'hellgate-ja/', repo: 'hellgate-ja' },
     { name: 'シルヴァー', base: G + 'silver-ja/', repo: 'silver-ja' },
     { name: 'ソーサリー！ 第1部・第2部', base: G + 'sorcery-ja/', repo: 'sorcery-ja' },
